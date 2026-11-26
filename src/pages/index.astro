@@ -1,0 +1,98 @@
+---
+import '../styles/tokens.css';
+import '../styles/linkbio.css';
+import { BRAND, CANONICAL_LINKBIO_URL, SITE_BASE_URL } from '../data/brand';
+import { buildLinkBioSchemaGraph } from '../domain/seoSchema';
+import CookieConsent from '../components/CookieConsent';
+import LinkBioCards from '../components/LinkBioCards';
+import LinkBioCredentials from '../components/LinkBioCredentials';
+import LinkBioFaq from '../components/LinkBioFaq';
+import LinkBioFooter from '../components/LinkBioFooter';
+import LinkBioLocations from '../components/LinkBioLocations';
+import LinkBioProfile from '../components/LinkBioProfile';
+import LinkBioSpecialties from '../components/LinkBioSpecialties';
+import LinkBioTopbar from '../components/LinkBioTopbar';
+import WhatsAppFloat from '../components/WhatsAppFloat';
+
+const schemaJson = buildLinkBioSchemaGraph('linkbio');
+const speculationJson = JSON.stringify({
+  prerender: [{ urls: ['/linkbio', '/politica-de-privacidade'], eagerness: 'moderate' }]
+});
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dr. Ricardo Dornas · Neurologista | Links e Agendamento</title>
+  <meta
+    name="description"
+    content="Canais oficiais do Dr. Ricardo Dornas, Neurologista (CRM-MG 75540 / RQE 50399). Agende por WhatsApp ou Doctoralia em BH, Curvelo e Telemedicina."
+  />
+  <meta name="author" content={BRAND.fullName} />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <link rel="canonical" href="https://newricardodornas.pages.dev/linkbio" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content={`${BRAND.shortName} · Neurologista`} />
+  <meta property="og:url" content={CANONICAL_LINKBIO_URL} />
+  <meta property="og:title" content="Dr. Ricardo Dornas · Neurologista | Links Oficiais" />
+  <meta
+    property="og:description"
+    content="Agendamento direto em Belo Horizonte, Curvelo e Telemedicina. Enxaqueca, Parkinson, Alzheimer e Neurologia Clínica."
+  />
+  <meta property="og:image" content={`${SITE_BASE_URL}/img/og-ricardo-dornas-1200x630.webp`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#154A63" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script is:inline type="application/ld+json" set:html={schemaJson.replace(/</g, '\\u003c')} />
+  <script is:inline type="speculationrules" set:html={speculationJson.replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <header class="rd-topbar">
+    <LinkBioTopbar />
+  </header>
+
+  <main class="rd-shell max-w-5xl" id="conteudo-principal">
+    <div class="rd-grid">
+      <LinkBioProfile>
+        <h1 class="rd-hero-title">
+          Dr. Ricardo Dornas <em>Neurologista</em>
+        </h1>
+      </LinkBioProfile>
+
+      <div class="rd-main-col">
+        <LinkBioCards />
+        <LinkBioSpecialties />
+        <LinkBioCredentials />
+        <LinkBioLocations />
+        <LinkBioFaq />
+      </div>
+    </div>
+  </main>
+
+  <footer class="rd-footer">
+    <LinkBioFooter />
+  </footer>
+  <CookieConsent />
+  <WhatsAppFloat />
+
+  <script>
+    import '../scripts/smoothMotion';
+    import '../scripts/interactions';
+  </script>
+</body>
+</html>

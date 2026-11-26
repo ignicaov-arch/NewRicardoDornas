@@ -1,0 +1,112 @@
+---
+import '../styles/tokens.css';
+import '../styles/linkbio.css';
+import { BRAND, SITE_BASE_URL } from '../data/brand';
+import { buildLinkBioSchemaGraph } from '../domain/seoSchema';
+import CookieConsent from '../components/CookieConsent';
+import LinkBioFooter from '../components/LinkBioFooter';
+import LinkBioTopbar from '../components/LinkBioTopbar';
+import WhatsAppFloat from '../components/WhatsAppFloat';
+
+const schemaJson = buildLinkBioSchemaGraph('privacy');
+const canonicalUrl = `${SITE_BASE_URL}/politica-de-privacidade`;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Política de Privacidade e LGPD | Dr. Ricardo Dornas</title>
+  <meta
+    name="description"
+    content="Política de Privacidade e proteção de dados conforme a LGPD (Lei 13.709/2018) dos canais de atendimento do Dr. Ricardo Menezes Dornas."
+  />
+  <meta name="author" content={BRAND.fullName} />
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  />
+  <link rel="canonical" href="https://newricardodornas.pages.dev/politica-de-privacidade" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:title" content="Política de Privacidade | Dr. Ricardo Dornas" />
+  <meta
+    property="og:description"
+    content="Direitos do titular de dados pessoais e contato do encarregado de privacidade (LGPD)."
+  />
+  <meta property="og:image" content={`${SITE_BASE_URL}/img/og-ricardo-dornas-1200x630.webp`} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="theme-color" content="#154A63" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script is:inline type="application/ld+json" set:html={schemaJson.replace(/</g, '\\u003c')} />
+</head>
+<body>
+  <header class="rd-topbar">
+    <LinkBioTopbar />
+  </header>
+
+  <main class="rd-shell max-w-5xl" id="conteudo-principal">
+    <article class="rd-panel" style="max-width: 48rem; margin-inline: auto;">
+      <p class="rd-crm-line">{BRAND.crm} · {BRAND.rqe}</p>
+      <h1 class="rd-hero-title" style="margin-bottom: 1rem;">
+        Política de Privacidade e LGPD
+      </h1>
+      <p>
+        Esta página de links oficiais do consultório do <strong>{BRAND.fullName}</strong> adota o
+        princípio da minimização de dados previsto na Lei Geral de Proteção de Dados (Lei nº
+        13.709/2018). Não coletamos prontuários, exames ou dados clínicos sensíveis por meio deste
+        endereço público.
+      </p>
+      <h2 class="rd-section-heading" style="margin-top: 1.5rem;">
+        1. Finalidade e Consentimento Granular
+      </h2>
+      <p>
+        As preferências de privacidade ficam armazenadas apenas no próprio dispositivo do visitante
+        mediante escolha explícita. Recursos opcionais permanecem desativados por padrão até que
+        haja autorização direta do titular.
+      </p>
+      <h2 class="rd-section-heading" style="margin-top: 1.5rem;">
+        2. Direitos do Titular (Art. 18 da LGPD) e Encarregado
+      </h2>
+      <p>
+        Para solicitar confirmação de tratamento, acesso, correção, portabilidade ou exclusão de
+        dados pessoais eventualmente informados em canais de agendamento, entre em contato com o
+        encarregado pelo e-mail <strong>{BRAND.email}</strong>.
+      </p>
+      <p style="margin-top: 1.5rem;">
+        <a
+          href="/linkbio"
+          class="rd-nav-pill text-current"
+          style="color: #154A63; text-decoration: none;"
+        >
+          Voltar para o LinkBio Oficial
+        </a>
+      </p>
+      <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--rd-ink-muted);">
+        Atualizado em <time dateTime={BRAND.updatedIso}>{BRAND.updatedDisplay}</time>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="rd-footer">
+    <LinkBioFooter />
+  </footer>
+  <CookieConsent />
+  <WhatsAppFloat />
+
+  <script>
+    import '../scripts/smoothMotion';
+    import '../scripts/interactions';
+  </script>
+</body>
+</html>

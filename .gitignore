@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.skills-gates/
+coverage/
+.env
+.env.*
+.dev.vars
+*.log
+.DS_Store
+Thumbs.db
