@@ -229,6 +229,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
+  min-width: 0;
 }
 
 .rd-cards-stack {
@@ -267,7 +268,8 @@
 }
 
 .rd-action-card--primary {
-  background: linear-gradient(135deg, var(--rd-teal) 0%, var(--rd-navy) 100%);
+  background-color: var(--rd-teal);
+  background-image: linear-gradient(135deg, var(--rd-teal) 0%, var(--rd-navy) 100%);
   border-color: rgba(191, 178, 151, 0.55);
   box-shadow: var(--rd-shadow-elevated);
 }
@@ -469,40 +471,6 @@
   border-bottom: 0;
 }
 
-.rd-reviews-grid {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.rd-review-card {
-  padding: 16px;
-  border-radius: 18px;
-  background: var(--rd-bg);
-  border: 1px solid var(--rd-border);
-}
-
-.rd-stars {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  color: #b47b19;
-  margin-bottom: 0.4rem;
-}
-
-.rd-review-quote {
-  margin: 0 0 0.5rem;
-  font-size: 0.88rem;
-  color: var(--rd-ink);
-  line-height: 1.52;
-}
-
-.rd-review-author {
-  margin: 0;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--rd-teal);
-}
-
 .rd-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -617,7 +585,9 @@
 }
 
 .rd-footer {
-  background: linear-gradient(155deg, var(--rd-navy) 0%, var(--rd-teal-deep) 100%);
+  color-scheme: dark;
+  background-color: var(--rd-navy);
+  background-image: linear-gradient(155deg, var(--rd-navy) 0%, var(--rd-teal-deep) 100%);
   color: #ffffff;
   padding: 2.5rem clamp(1rem, 3.5vw, 1.75rem) 5rem;
 }

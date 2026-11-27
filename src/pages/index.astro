@@ -1,9 +1,11 @@
 ---
 import '../styles/tokens.css';
 import '../styles/linkbio.css';
+import '../styles/testimonials.css';
 import { BRAND, CANONICAL_LINKBIO_URL, SITE_BASE_URL } from '../data/brand';
 import { buildLinkBioSchemaGraph } from '../domain/seoSchema';
 import CookieConsent from '../components/CookieConsent';
+import GoogleReviews from '../components/GoogleReviews';
 import LinkBioCards from '../components/LinkBioCards';
 import LinkBioCredentials from '../components/LinkBioCredentials';
 import LinkBioFaq from '../components/LinkBioFaq';
@@ -76,6 +78,7 @@ const speculationJson = JSON.stringify({
 
       <div class="rd-main-col">
         <LinkBioCards />
+        <GoogleReviews />
         <LinkBioSpecialties />
         <LinkBioCredentials />
         <LinkBioLocations />
@@ -93,6 +96,7 @@ const speculationJson = JSON.stringify({
   <script>
     import '../scripts/smoothMotion';
     import '../scripts/interactions';
+    import '../scripts/googleReviews';
   </script>
 </body>
 </html>

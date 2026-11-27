@@ -1,11 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { BRAND, CANONICAL_LINKBIO_URL } from '../src/data/brand';
-import {
-  CREDENTIALS_LIST,
-  LINKBIO_ACTIONS,
-  LINKBIO_FAQS,
-  PATIENT_REVIEWS
-} from '../src/data/linkbioData';
+import { GOOGLE_REVIEWS_DATA } from '../src/data/googleReviews';
+import { CREDENTIALS_LIST, LINKBIO_ACTIONS, LINKBIO_FAQS } from '../src/data/linkbioData';
 import { buildWhatsAppUrl, getBhScheduleStatus, sanitizeSafeUrl } from '../src/domain/links';
 import {
   createDefaultConsentState,
@@ -55,9 +51,9 @@ describe('Dados oficiais, E-E-A-T e Schema.org @graph', () => {
     expect(BRAND.rqe).toBe('RQE 50399');
     expect(BRAND.rating.count).toBe(19);
     expect(CREDENTIALS_LIST.length).toBeGreaterThanOrEqual(4);
-    expect(PATIENT_REVIEWS.length).toBe(3);
+    expect(GOOGLE_REVIEWS_DATA.reviews.length).toBeGreaterThanOrEqual(5);
 
-    const allCopy = JSON.stringify({ BRAND, LINKBIO_ACTIONS, LINKBIO_FAQS, PATIENT_REVIEWS });
+    const allCopy = JSON.stringify({ BRAND, LINKBIO_ACTIONS, LINKBIO_FAQS, GOOGLE_REVIEWS_DATA });
     expect(allCopy).not.toContain(' — ');
     expect(allCopy).not.toContain(' – ');
   });

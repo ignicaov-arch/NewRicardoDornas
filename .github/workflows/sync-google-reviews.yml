@@ -1,0 +1,43 @@
+name: Sync Google Reviews 50 to 20
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run Google Reviews 50 to 20 sync
+        env:
+          GOOGLE_DATA_ID: '0xa699e086111789:0xe04f180a9f5ffe11'
+          GOOGLE_PLACE_ID: ${{ secrets.GOOGLE_PLACE_ID }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          SITE_DOMAIN: 'drricardodornasneurologista.com'
+          SITE_PHONE_DIGITS: '31983298550'
+          SITE_CITY: 'Belo Horizonte'
+          SITE_NAME_TOKEN: 'Ricardo Dornas'
+        run: node scripts/sync_google_reviews.mjs
+
+      - name: Commit updated reviews snapshot if changed
+        run: |
+          if [ -n "$(git status --porcelain public/data/google-reviews.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/google-reviews.json
+            git commit -m "chore(reviews): atualiza janela deslizante 5 estrelas do google"
+            git push
+          fi

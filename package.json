@@ -19,6 +19,7 @@
     "lint": "eslint \"src/**/*.{ts,tsx}\" --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
+    "sync:reviews": "node scripts/sync_google_reviews.mjs",
     "deploy": "wrangler pages deploy dist --project-name=newricardodornas --branch=main"
   },
   "dependencies": {
@@ -36,6 +37,7 @@
     "@types/react-dom": "^19.0.4",
     "@vitest/coverage-v8": "^3.0.8",
     "eslint": "^9.21.0",
+    "playwright": "^1.65.1",
     "sharp": "^0.33.5",
     "typescript": "^5.8.2",
     "typescript-eslint": "^8.26.0",

@@ -1,0 +1,338 @@
+.rd-reviews-panel {
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+}
+
+.rd-reviews-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.rd-reviews-head__info {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.rd-reviews-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background-color: var(--rd-surface-soft);
+  border: 1px solid var(--rd-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--rd-navy);
+}
+
+.rd-reviews-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--rd-ink-muted);
+  line-height: 1.48;
+}
+
+.testimonials-marquee-container.marquee-single {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  gap: 0;
+  overflow: hidden;
+  padding: 6px 0 10px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 2.5%, #000 97.5%, transparent 100%);
+}
+
+.marquee-row {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-rtl .marquee-track {
+  animation: rdScrollRTL 38s linear infinite;
+}
+
+@keyframes rdScrollRTL {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+.reviews-static-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.review-card {
+  flex-shrink: 0;
+  width: 288px;
+  height: 204px;
+  margin-right: 16px;
+  border-radius: 20px;
+  background-color: #ffffff;
+  border: 1px solid var(--rd-border);
+  box-shadow: 0 8px 22px -12px rgba(21, 42, 66, 0.16);
+  padding: 15px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 240ms var(--rd-ease-expo), border-color 200ms ease, box-shadow 240ms ease;
+}
+
+.review-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--rd-border-strong);
+  box-shadow: 0 14px 28px -14px rgba(21, 74, 99, 0.24);
+}
+
+.review-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  background: linear-gradient(to top, #ffffff 24%, rgba(255, 255, 255, 0) 100%);
+  border-radius: 0 0 20px 20px;
+  pointer-events: none;
+}
+
+.gmaps-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gmaps-author-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.gmaps-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: var(--rd-surface-soft);
+}
+
+.gmaps-avatar-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.gmaps-author-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.gmaps-author-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--rd-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gmaps-author-sub {
+  font-size: 0.74rem;
+  color: var(--rd-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gmaps-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gmaps-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.gmaps-time {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--rd-ink-muted);
+}
+
+.gmaps-text {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--rd-slate);
+  margin: 0;
+  overflow: hidden;
+}
+
+.review-lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+
+.review-lightbox-modal.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.review-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(16, 28, 44, 0.76);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.review-lightbox-container {
+  position: relative;
+  z-index: 1;
+  max-width: 31rem;
+  width: 100%;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.review-lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 9999px;
+  background-color: var(--rd-ink);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+  z-index: 2;
+}
+
+.review-lightbox-card {
+  color-scheme: light;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 22px;
+  border: 1px solid var(--rd-border);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.36);
+  max-height: 84vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.review-lightbox-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rd-border);
+}
+
+.review-lightbox-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rd-ink);
+}
+
+.review-lightbox-img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.review-lightbox-rich {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--rd-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  white-space: pre-line;
+}
+
+.review-lightbox-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--rd-ink-muted);
+  margin: 14px 0 0;
+}
+
+@media (max-width: 640px) {
+  .review-card {
+    width: 258px;
+    height: 196px;
+    margin-right: 12px;
+    padding: 13px;
+  }
+}

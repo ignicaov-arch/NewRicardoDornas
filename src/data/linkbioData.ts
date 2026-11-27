@@ -32,12 +32,6 @@ export interface SpecialtyItem {
   height: number;
 }
 
-export interface PatientReview {
-  author: string;
-  timeframe: string;
-  quote: string;
-}
-
 export interface FaqItem {
   question: string;
   answer: string;
@@ -146,27 +140,6 @@ export const CREDENTIALS_LIST: string[] = [
   'Fellowships em Neurologia Cognitiva, Distúrbios do Movimento e Cefaleias (HC-UFMG)',
   'Responsável pelos Ambulatórios de Parkinson e Cefaleias do HPM-MG',
   'Membro da equipe de Neurologia do HMT-BH e Sociedade Brasileira de Cefaleia'
-];
-
-export const PATIENT_REVIEWS: PatientReview[] = [
-  {
-    author: 'Danielle Garibaldi',
-    timeframe: 'Avaliação recente no Google',
-    quote:
-      'A equipe trabalha com verdadeiro acolhimento ao ser humano. O Dr. Ricardo escuta com atenção, informa com clareza, respeita e oferece diagnósticos precisos.'
-  },
-  {
-    author: 'Rose Muniz',
-    timeframe: 'Avaliação verificada no Google',
-    quote:
-      'Viajamos mais de 3.000 km até Belo Horizonte em busca de tratamento para fortes dores de cabeça. Médico excelente, com vasto conhecimento e muita experiência.'
-  },
-  {
-    author: 'Andréa Lima',
-    timeframe: 'Avaliação verificada no Google',
-    quote:
-      'Nos ouve com atenção, paciência e empatia. Consegue entender com precisão o que estamos passando, com muita gentileza e competência.'
-  }
 ];
 
 export const LINKBIO_FAQS: FaqItem[] = [

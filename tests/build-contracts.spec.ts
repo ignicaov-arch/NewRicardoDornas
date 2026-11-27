@@ -39,4 +39,29 @@ describe('Contratos de LinkBio, SEO/GEO e Zero Infraestrutura', () => {
     expect(motion).toContain('syncTouch: true');
     expect(motion).toContain('lerp: 0.06');
   });
+
+  it('mantém /linkbio com 1 fileira única rolando, auto-sync, rotas Functions e scrollbar visível', () => {
+    const reviewsCmp = fs.readFileSync(path.join(ROOT, 'src', 'components', 'GoogleReviews.tsx'), 'utf8');
+    expect(reviewsCmp).toContain('data-google-reviews');
+    expect(reviewsCmp).toContain('data-reviews-layout="single"');
+    expect(reviewsCmp).not.toContain('data-reviews-row="2"');
+    expect(reviewsCmp).not.toContain('marquee-ltr');
+
+    const linkbioPage = fs.readFileSync(path.join(ROOT, 'src', 'pages', 'linkbio.astro'), 'utf8');
+    expect(linkbioPage).toContain('<GoogleReviews />');
+
+    const tokensCss = fs.readFileSync(path.join(ROOT, 'src', 'styles', 'tokens.css'), 'utf8');
+    expect(tokensCss).not.toMatch(/html\s*\{[^}]*scrollbar-width\s*:\s*none/);
+    expect(tokensCss).toContain('color-scheme: light');
+    expect(tokensCss).toContain('@supports not (scrollbar-color: auto)');
+
+    const routesJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', '_routes.json'), 'utf8')) as {
+      include: string[];
+    };
+    expect(routesJson.include).toContain('/api/*');
+
+    const fnCode = fs.readFileSync(path.join(ROOT, 'functions', 'api', 'google-reviews.js'), 'utf8');
+    expect(fnCode).toContain('export async function onRequestGet');
+    expect(fnCode).toContain('export async function onRequestHead');
+  });
 });

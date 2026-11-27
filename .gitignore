@@ -3,6 +3,7 @@ dist/
 .astro/
 .wrangler/
 .skills-gates/
+.visual-audit/
 coverage/
 .env
 .env.*

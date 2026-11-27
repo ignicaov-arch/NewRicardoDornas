@@ -56,9 +56,9 @@ export function setupLenis144Hz(): () => void {
     const revealItems = gsap.utils.toArray<HTMLElement>('.rd-reveal');
     revealItems.forEach((item, index) => {
       gsap.from(item, {
-        y: 18,
-        opacity: 0,
-        duration: 0.65,
+        y: 14,
+        opacity: 0.9,
+        duration: 0.55,
         delay: Math.min(index * 0.04, 0.24),
         ease: 'power3.out',
         clearProps: 'transform,opacity',

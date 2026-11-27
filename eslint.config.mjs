@@ -25,7 +25,12 @@ export default tseslint.config(
         HTMLInputElement: 'readonly',
         HTMLElement: 'readonly',
         HTMLAnchorElement: 'readonly',
-        Element: 'readonly'
+        HTMLImageElement: 'readonly',
+        Element: 'readonly',
+        SVGElement: 'readonly',
+        KeyboardEvent: 'readonly',
+        TouchEvent: 'readonly',
+        fetch: 'readonly'
       }
     },
     rules: {

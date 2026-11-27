@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*"
+  ],
+  "exclude": [
+    "/_astro/*",
+    "/assets/*",
+    "/img/*",
+    "/data/*",
+    "/favicon.png",
+    "/apple-touch-icon.png",
+    "/site.webmanifest",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/llms.txt"
+  ]
+}

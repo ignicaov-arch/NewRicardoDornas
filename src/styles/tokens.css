@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --rd-bg: #f7f5f0;
   --rd-bg-cream: #fffefa;
   --rd-surface: #ffffff;
@@ -14,6 +15,9 @@
   --rd-ink-muted: #46576c;
   --rd-border: rgba(38, 58, 88, 0.13);
   --rd-border-strong: rgba(21, 74, 99, 0.34);
+  --scrollbar-thumb: #46576c;
+  --scrollbar-track: #eae4d7;
+  accent-color: var(--rd-teal);
 
   --rd-pad-card: 16px;
   --rd-rad-icon: 14px;
@@ -36,13 +40,32 @@
 }
 
 html {
-  scrollbar-width: none;
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-gutter: stable;
   background-color: var(--rd-bg);
   overflow-x: clip;
 }
 
-html::-webkit-scrollbar {
-  display: none;
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+
+  html::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--scrollbar-track);
+  }
 }
 
 body {
@@ -58,7 +81,6 @@ body {
   font-size: clamp(1rem, 0.94rem + 0.25vw, 1.0625rem);
   line-height: 1.55;
   overflow-x: clip;
-  -ms-overflow-style: none;
 }
 
 h1,
