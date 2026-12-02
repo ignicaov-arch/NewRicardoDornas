@@ -17,6 +17,9 @@ function faqArgs(f, s, e) {
   return [s, e, d, d, o, o, r, r];
 }
 
+const WA_BUTTON_IDS = new Set(['especialidade-enxaqueca', 'especialidade-parkinson-movimento', 'agendar-curvelo']);
+const isWhatsappButton = (row) => Boolean(row.isWhatsapp) || /whatsapp/i.test(String(row.buttonId)) || WA_BUTTON_IDS.has(String(row.buttonId));
+
 export async function queryPainelMetrics(db, filters) {
   const b = resolveDateBounds(filters);
   const cPv = pvArgs(filters, b.startIso, b.endIso), pPv = pvArgs(filters, b.prevStartIso, b.prevEndIso);
@@ -94,7 +97,7 @@ export async function queryPainelMetrics(db, filters) {
     })),
     linkRanking: (links.results || []).map((r) => ({
       buttonId: r.buttonId, label: r.label, category: r.category,
-      isWhatsapp: Boolean(r.isWhatsapp) || /whatsapp/i.test(String(r.buttonId)),
+      isWhatsapp: isWhatsappButton(r),
       clicks: Number(r.clicks || 0),
       sharePercent: clicks > 0 ? Number(((Number(r.clicks || 0) / clicks) * 100).toFixed(1)) : 0,
       avgTimeSec: Number(r.avgTimeSec || 0)
@@ -115,7 +118,7 @@ export async function queryPainelMetrics(db, filters) {
       pageviews: Number(c.pageviews || 0), clicks: ctyCkMap.get(c.city) || 0
     })),
     webVitals: { sampleCount: vRows.length, lcpMs: p75(sortNums('lcp_ms')), inpMs: p75(sortNums('inp_ms')), clsMilli: p75(sortNums('cls_milli')), ttfbMs: p75(sortNums('ttfb_ms')) },
-    recentClicks: recent.results || [],
+    recentClicks: (recent.results || []).map((r) => ({ ...r, isWhatsapp: isWhatsappButton(r) })),
     filterOptions: {
       sources: (optSrc.results || []).map((r) => r.source).filter(Boolean),
       regions: (optReg.results || []).map((r) => r.region).filter(Boolean),

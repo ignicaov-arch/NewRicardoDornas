@@ -266,6 +266,44 @@ describe('API do Painel de Performance e Telemetria (D1 real + segurança V2)', 
     expect(data.faqRanking[0]).toMatchObject({ faqId: 'faq-1', clicks: 1 });
     expect(data.origins[0]).toMatchObject({ origin: 'instagram', pageviews: 1 });
 
+    // Verifica clique histórico sem flag is_whatsapp explícita em botão de especialidade WhatsApp
+    await collectPost({
+      env,
+      request: new Request('https://newricardodornas.pages.dev/api/analytics/collect', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1'
+        },
+        body: JSON.stringify({
+          type: 'click',
+          sessionId: 'sess_12345678',
+          visitorId: 'vis_12345678',
+          path: '/linkbio',
+          utmSource: 'instagram',
+          buttonId: 'especialidade-enxaqueca',
+          buttonLabel: 'Especialidade: Enxaqueca e Cefaleias',
+          category: 'especialidade',
+          targetUrl: 'https://wa.me/5531983298550',
+          timeToClickSeconds: 9
+        })
+      })
+    });
+
+    const waLegacyRes = await metricsGet({
+      env,
+      request: new Request(
+        'https://newricardodornas.pages.dev/api/painel/metrics?range=30d&buttonId=especialidade-enxaqueca',
+        { headers: { Cookie: cookiePair } }
+      )
+    });
+    const waLegacy = (await waLegacyRes.json()) as {
+      kpis: { whatsappClicks: number };
+      linkRanking: Array<{ buttonId: string; isWhatsapp: boolean }>;
+    };
+    expect(waLegacy.kpis.whatsappClicks).toBe(1);
+    expect(waLegacy.linkRanking[0]).toMatchObject({ buttonId: 'especialidade-enxaqueca', isWhatsapp: true });
+
     const csvRes = await exportGet({
       env,
       request: new Request('https://newricardodornas.pages.dev/api/painel/export?range=30d', {

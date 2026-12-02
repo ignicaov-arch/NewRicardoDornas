@@ -10,9 +10,9 @@ function buildPolyline(points: Array<{ x: number; y: number }>): string {
 }
 
 export default function PainelTrendChart({ series }: Props) {
-  const width = 620;
-  const height = 220;
-  const padX = 32;
+  const width = 960;
+  const height = 230;
+  const padX = 36;
   const padY = 20;
   const plotW = width - padX * 2;
   const plotH = height - padY * 2;

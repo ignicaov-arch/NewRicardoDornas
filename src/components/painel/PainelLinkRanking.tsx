@@ -31,7 +31,7 @@ export default function PainelLinkRanking({ links, selectedButtonId, onSelectBut
         <div>
           <h2 className="pn-card-title">Cliques em Cada Botão e Link</h2>
           <p className="pn-card-sub">
-            Todos os botões rastreados · role ou toque para filtrar
+            Todos os 20 botões e links do LinkBio · toque em qualquer um para filtrar o painel
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function PainelLinkRanking({ links, selectedButtonId, onSelectBut
       {filtered.length === 0 ? (
         <div className="pn-empty">Nenhum botão com cliques neste filtro ainda.</div>
       ) : (
-        <div className="pn-rank-scroll">
+        <div className="pn-links-grid">
           {filtered.map((item) => {
             const pctWidth = item.clicks > 0 ? Math.max(4, Math.round((item.clicks / maxClicks) * 100)) : 0;
             const isSelected = selectedButtonId === item.buttonId;

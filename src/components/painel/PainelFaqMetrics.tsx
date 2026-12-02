@@ -17,9 +17,9 @@ export default function PainelFaqMetrics({ faqRanking }: Props) {
     <article className="pn-card">
       <div className="pn-card-head">
         <div>
-          <h2 className="pn-card-title">Dúvidas Frequentes (FAQ) Mais Clicadas</h2>
+          <h2 className="pn-card-title">Dúvidas Frequentes Mais Clicadas (FAQ)</h2>
           <p className="pn-card-sub">
-            {`${formatNumber(totalFaqClicks)} aberturas registradas nas 5 perguntas do LinkBio`}
+            {`${formatNumber(totalFaqClicks)} aberturas registradas nas 5 perguntas frequentes do LinkBio`}
           </p>
         </div>
       </div>

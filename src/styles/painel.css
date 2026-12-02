@@ -434,14 +434,8 @@
 .pn-bento-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  gap: 1.25rem;
   margin-bottom: 1.25rem;
-}
-
-@media (min-width: 980px) {
-  .pn-bento-main {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  }
 }
 
 .pn-bento-tri {
@@ -640,14 +634,74 @@
   gap: 0.65rem;
 }
 
-.pn-rank-scroll {
+.pn-links-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem 0.9rem;
+}
+
+@media (min-width: 780px) {
+  .pn-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pn-toolbar {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+}
+
+.pn-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pn-toolbar-sep {
+  display: none;
+  width: 1px;
+  height: 28px;
+  background: var(--rd-border-strong);
+  margin-inline: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .pn-toolbar-sep {
+    display: inline-block;
+  }
+}
+
+.pn-lock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  max-height: 360px;
-  overflow-y: auto;
-  padding-right: 4px;
-  scrollbar-gutter: stable;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(185, 28, 28, 0.06);
+  border: 1px solid rgba(185, 28, 28, 0.24);
+  color: #991b1b;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.pn-lock-btn:hover {
+  background: rgba(185, 28, 28, 0.12);
+  border-color: rgba(185, 28, 28, 0.42);
+}
+
+.pn-vitals-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.73rem;
+  line-height: 1.45;
+  color: var(--rd-slate);
 }
 
 .pn-card-sub {

@@ -16,14 +16,30 @@ export default function PainelBreakdowns({ devices, browsers, webVitals }: Props
   const maxBrowser = Math.max(1, ...browsers.map((b) => b.count));
 
   const vitals = [
-    { key: 'LCP', full: 'Carregamento Principal', ...evaluateWebVital('lcp', webVitals.lcpMs) },
-    { key: 'INP', full: 'Resposta ao Toque', ...evaluateWebVital('inp', webVitals.inpMs) },
-    { key: 'CLS', full: 'Estabilidade Visual', ...evaluateWebVital('cls', webVitals.clsMilli) },
-    { key: 'TTFB', full: 'Resposta Servidor', ...evaluateWebVital('ttfb', webVitals.ttfbMs) }
+    {
+      key: 'LCP · Carregamento Principal',
+      full: 'Tempo até exibir o conteúdo principal da página',
+      ...evaluateWebVital('lcp', webVitals.lcpMs)
+    },
+    {
+      key: 'INP · Resposta ao Toque',
+      full: 'Rapidez de resposta ao clicar em botões e links',
+      ...evaluateWebVital('inp', webVitals.inpMs)
+    },
+    {
+      key: 'CLS · Estabilidade Visual',
+      full: 'Quanto a tela evita pular ou se mover ao carregar',
+      ...evaluateWebVital('cls', webVitals.clsMilli)
+    },
+    {
+      key: 'TTFB · Resposta do Servidor',
+      full: 'Tempo inicial para o servidor começar a responder',
+      ...evaluateWebVital('ttfb', webVitals.ttfbMs)
+    }
   ];
 
   return (
-    <section className="pn-bento-tri" aria-label="Dispositivos, navegadores e Core Web Vitals">
+    <section className="pn-bento-tri" aria-label="Dispositivos, navegadores e velocidade do site">
       <article className="pn-card">
         <div className="pn-card-head">
           <h2 className="pn-card-title">Dispositivos</h2>
@@ -72,8 +88,11 @@ export default function PainelBreakdowns({ devices, browsers, webVitals }: Props
 
       <article className="pn-card">
         <div className="pn-card-head">
-          <h2 className="pn-card-title">Core Web Vitals (p75)</h2>
-          <span className="pn-card-meta">{`${formatNumber(webVitals.sampleCount)} amostras`}</span>
+          <div>
+            <h2 className="pn-card-title">Velocidade e Experiência (Core Web Vitals)</h2>
+            <p className="pn-card-sub">Medido em p75 (desempenho sentido por 75% dos visitantes)</p>
+          </div>
+          <span className="pn-card-meta">{`${formatNumber(webVitals.sampleCount)} medições`}</span>
         </div>
         <div className="pn-vitals-grid">
           {vitals.map((v) => (
@@ -85,6 +104,9 @@ export default function PainelBreakdowns({ devices, browsers, webVitals }: Props
             </div>
           ))}
         </div>
+        <p className="pn-vitals-note">
+          As medições aparecem alguns segundos após o carregamento completo da página pelo visitante.
+        </p>
       </article>
     </section>
   );

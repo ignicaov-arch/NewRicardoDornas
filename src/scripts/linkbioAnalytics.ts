@@ -4,11 +4,12 @@ import {
   resolveAnalyticsIds
 } from './linkbioAnalyticsVitals';
 
-const HEARTBEAT_INTERVAL_MS = 8000;
+const HEARTBEAT_INTERVAL_MS = 5000;
 
 let started = false;
 let maxScrollPct = 0;
 let lastMilestoneSent = 0;
+let lastVitalsSig = '';
 const startMs = Date.now();
 
 function readAttributionParams() {
@@ -38,7 +39,14 @@ function isWhatsappControl(el: Element, buttonId: string, href: string): boolean
   if (el.getAttribute('data-track-whatsapp') === 'true') return true;
   const lowerHref = href.toLowerCase();
   const lowerId = buttonId.toLowerCase();
-  return lowerHref.includes('wa.me') || lowerHref.includes('whatsapp.com') || lowerId.includes('whatsapp') || lowerId.includes('enxaqueca') || lowerId.includes('parkinson');
+  return (
+    lowerHref.includes('wa.me') ||
+    lowerHref.includes('whatsapp.com') ||
+    lowerId.includes('whatsapp') ||
+    lowerId.includes('enxaqueca') ||
+    lowerId.includes('parkinson') ||
+    lowerId.includes('curvelo')
+  );
 }
 
 function startLinkBioAnalytics(): void {
@@ -64,11 +72,22 @@ function startLinkBioAnalytics(): void {
   });
 
   const sendHeartbeat = (useBeacon: boolean) => {
+    const pct = computeScrollDepth();
+    if (pct > maxScrollPct) maxScrollPct = pct;
     const durationSeconds = Math.max(1, Math.round((Date.now() - startMs) / 1000));
     postTelemetry(
       { type: 'heartbeat', sessionId, visitorId, path, durationSeconds, scrollDepth: maxScrollPct, ...buildScrollFlags(maxScrollPct) },
       useBeacon
     );
+  };
+
+  const sendVitalsIfUpdated = (useBeacon: boolean) => {
+    const sample = vitals.read();
+    if (sample.lcpMs === undefined && sample.ttfbMs === undefined && sample.inpMs === undefined) return;
+    const sig = `${sample.lcpMs ?? ''}-${sample.clsMilli}-${sample.inpMs ?? ''}-${sample.ttfbMs ?? ''}`;
+    if (sig === lastVitalsSig) return;
+    lastVitalsSig = sig;
+    postTelemetry({ type: 'vitals', sessionId, visitorId, path, ...sample }, useBeacon);
   };
 
   window.addEventListener(
@@ -127,13 +146,15 @@ function startLinkBioAnalytics(): void {
   );
 
   const heartbeatTimer = setInterval(() => {
-    if (document.visibilityState === 'visible') sendHeartbeat(false);
+    if (document.visibilityState !== 'visible') return;
+    sendHeartbeat(false);
+    sendVitalsIfUpdated(false);
   }, HEARTBEAT_INTERVAL_MS);
 
   const flushSession = (stopTimer: boolean) => {
     if (stopTimer) clearInterval(heartbeatTimer);
     sendHeartbeat(true);
-    postTelemetry({ type: 'vitals', sessionId, visitorId, path, ...vitals.read() }, true);
+    sendVitalsIfUpdated(true);
   };
 
   document.addEventListener('visibilitychange', () => {

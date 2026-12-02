@@ -43,7 +43,7 @@ export default function PainelOriginGeo({
           <div>
             <h2 className="pn-card-title">De Onde Estão Vindo</h2>
             <p className="pn-card-sub">
-              Instagram, Google, WhatsApp, anúncios UTM e acessos diretos
+              Instagram, Google, WhatsApp, campanhas com UTM e acessos diretos (taxa = cliques / visitas)
             </p>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function PainelOriginGeo({
                       {item.utmCampaign ? ` · ${item.utmCampaign}` : ''}
                     </span>
                     <span className="pn-row-metric">
-                      {`${formatNumber(item.pageviews)} vis · ${formatNumber(item.clicks)} clq (${formatPercent(item.ctrPercent)})`}
+                      {`${formatNumber(item.pageviews)} vis · ${formatNumber(item.clicks)} clq · Taxa ${formatPercent(item.ctrPercent)}`}
                     </span>
                   </div>
                   <div className="pn-bar-track">
