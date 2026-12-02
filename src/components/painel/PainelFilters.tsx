@@ -1,18 +1,17 @@
-import {
-  createDefaultFilters,
-  formatDeviceLabel,
-  hasActiveFilters
-} from '../../domain/painel/metricsSelectors';
-import type { PainelDeviceFilter, PainelFilters, PainelRange } from '../../domain/painel/types';
+import { TRACKABLE_LINK_CATALOG } from '../../domain/painel/catalog';
+import { formatOriginLabel } from '../../domain/painel/metricsSelectors';
+import type { PainelDeviceFilter, PainelFilters as FilterState, PainelRange } from '../../domain/painel/types';
+import PainelDropdown, { type DropdownOption } from './PainelDropdown';
 
-interface PainelFiltersProps {
-  filters: PainelFilters;
-  availableSources: string[];
-  availableButtons: Array<{ buttonId: string; label: string }>;
-  onChange: (next: PainelFilters) => void;
+interface Props {
+  filters: FilterState;
+  sources: string[];
+  regions: string[];
+  buttons: Array<{ buttonId: string; label: string }>;
+  onChange: (next: FilterState) => void;
 }
 
-const PERIOD_OPTIONS: Array<{ id: PainelRange; label: string }> = [
+const RANGE_OPTIONS: Array<{ id: PainelRange; label: string }> = [
   { id: 'today', label: 'Hoje' },
   { id: '7d', label: '7 dias' },
   { id: '30d', label: '30 dias' },
@@ -20,136 +19,98 @@ const PERIOD_OPTIONS: Array<{ id: PainelRange; label: string }> = [
   { id: 'custom', label: 'Personalizado' }
 ];
 
-export function PainelFiltersBar({
-  filters,
-  availableSources,
-  availableButtons,
-  onChange
-}: PainelFiltersProps) {
-  const showReset = hasActiveFilters(filters);
+const DEVICE_OPTIONS: DropdownOption[] = [
+  { value: 'all', label: 'Todos os dispositivos' },
+  { value: 'mobile', label: 'Celular' },
+  { value: 'desktop', label: 'Computador' },
+  { value: 'tablet', label: 'Tablet' }
+];
+
+export default function PainelFilters({ filters, sources, regions, buttons, onChange }: Props) {
+  const sourceOptions: DropdownOption[] = [
+    { value: 'all', label: 'Todas as origens' },
+    ...sources.map((src) => ({ value: src, label: formatOriginLabel(src) }))
+  ];
+
+  const regionOptions: DropdownOption[] = [
+    { value: 'all', label: 'Todos os estados' },
+    ...regions.map((reg) => ({ value: reg, label: reg }))
+  ];
+
+  const mergedButtonsMap = new Map<string, string>();
+  for (const item of buttons) mergedButtonsMap.set(item.buttonId, item.label);
+  for (const item of TRACKABLE_LINK_CATALOG) {
+    if (!mergedButtonsMap.has(item.buttonId)) mergedButtonsMap.set(item.buttonId, item.label);
+  }
+  const buttonOptions: DropdownOption[] = [
+    { value: 'all', label: 'Todos os botões e links' },
+    ...Array.from(mergedButtonsMap.entries()).map(([buttonId, label]) => ({ value: buttonId, label }))
+  ];
 
   return (
-    <section className="pn-filter-card" aria-label="Filtros do painel">
+    <section className="pn-filter-card" aria-label="Filtros de métricas">
       <div className="pn-period-pills" role="group" aria-label="Período de análise">
-        {PERIOD_OPTIONS.map((opt) => (
+        {RANGE_OPTIONS.map((opt) => (
           <button
             key={opt.id}
             type="button"
             className={`pn-chip${filters.range === opt.id ? ' is-active' : ''}`}
             onClick={() => onChange({ ...filters, range: opt.id })}
-            aria-pressed={filters.range === opt.id}
           >
             {opt.label}
           </button>
         ))}
-
-        {showReset ? (
-          <button
-            type="button"
-            className="pn-chip"
-            onClick={() => onChange(createDefaultFilters())}
-          >
-            Limpar filtros
-          </button>
-        ) : null}
       </div>
 
-      {filters.range === 'custom' ? (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-            gap: '0.75rem',
-            marginBottom: '0.85rem'
-          }}
-        >
-          <div>
-            <label className="pn-field-label" htmlFor="pn-date-from">
-              Data inicial
-            </label>
+      {filters.range === 'custom' && (
+        <div className="pn-date-grid">
+          <label>
+            <span className="pn-field-label">Data inicial</span>
             <input
-              id="pn-date-from"
               type="date"
-              className="pn-input pn-input--date"
-              value={filters.from}
+              className="pn-input"
+              value={filters.from || ''}
               onChange={(e) => onChange({ ...filters, from: e.target.value })}
             />
-          </div>
-          <div>
-            <label className="pn-field-label" htmlFor="pn-date-to">
-              Data final
-            </label>
+          </label>
+          <label>
+            <span className="pn-field-label">Data final</span>
             <input
-              id="pn-date-to"
               type="date"
-              className="pn-input pn-input--date"
-              value={filters.to}
+              className="pn-input"
+              value={filters.to || ''}
               onChange={(e) => onChange({ ...filters, to: e.target.value })}
             />
-          </div>
+          </label>
         </div>
-      ) : null}
+      )}
 
       <div className="pn-filter-grid">
-        <div>
-          <label className="pn-field-label" htmlFor="pn-filter-device">
-            Dispositivo
-          </label>
-          <select
-            id="pn-filter-device"
-            className="ui-select px-3 pr-9"
-            value={filters.device}
-            onChange={(e) =>
-              onChange({ ...filters, device: e.target.value as PainelDeviceFilter })
-            }
-          >
-            <option value="all">Todos os dispositivos</option>
-            <option value="mobile">{formatDeviceLabel('mobile')}</option>
-            <option value="desktop">{formatDeviceLabel('desktop')}</option>
-            <option value="tablet">{formatDeviceLabel('tablet')}</option>
-          </select>
-        </div>
-
-        <div>
-          <label className="pn-field-label" htmlFor="pn-filter-source">
-            Origem / UTM
-          </label>
-          <select
-            id="pn-filter-source"
-            className="ui-select px-3 pr-9"
-            value={filters.source}
-            onChange={(e) => onChange({ ...filters, source: e.target.value })}
-          >
-            <option value="all">Todas as origens</option>
-            {availableSources.map((src) => (
-              <option key={src} value={src}>
-                {src}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div>
-          <label className="pn-field-label" htmlFor="pn-filter-button">
-            Canal / Botão
-          </label>
-          <select
-            id="pn-filter-button"
-            className="ui-select px-3 pr-9"
-            value={filters.buttonId}
-            onChange={(e) => onChange({ ...filters, buttonId: e.target.value })}
-          >
-            <option value="all">Todos os links</option>
-            {availableButtons.map((btn) => (
-              <option key={btn.buttonId} value={btn.buttonId}>
-                {btn.label}
-              </option>
-            ))}
-          </select>
-        </div>
+        <PainelDropdown
+          label="Dispositivo"
+          value={filters.device}
+          options={DEVICE_OPTIONS}
+          onChange={(val) => onChange({ ...filters, device: val as PainelDeviceFilter })}
+        />
+        <PainelDropdown
+          label="De Onde Veio (Origem)"
+          value={filters.source}
+          options={sourceOptions}
+          onChange={(val) => onChange({ ...filters, source: val })}
+        />
+        <PainelDropdown
+          label="Onde Clicou (Estado)"
+          value={filters.region}
+          options={regionOptions}
+          onChange={(val) => onChange({ ...filters, region: val })}
+        />
+        <PainelDropdown
+          label="Botão / Canal"
+          value={filters.buttonId}
+          options={buttonOptions}
+          onChange={(val) => onChange({ ...filters, buttonId: val })}
+        />
       </div>
     </section>
   );
 }
-
-export default PainelFiltersBar;

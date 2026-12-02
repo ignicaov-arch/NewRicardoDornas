@@ -7,8 +7,13 @@ export function LinkBioFaq() {
         Dúvidas Frequentes sobre Consultas
       </h2>
       <div className="rd-faq-list">
-        {LINKBIO_FAQS.map((item) => (
-          <details key={item.question} className="rd-faq-item">
+        {LINKBIO_FAQS.map((item, index) => (
+          <details
+            key={item.question}
+            className="rd-faq-item"
+            data-faq-id={`faq-${index + 1}`}
+            data-faq-question={item.question}
+          >
             <summary className="rd-faq-summary">
               <span className="rd-faq__q">{item.question}</span>
               <svg

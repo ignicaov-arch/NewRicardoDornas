@@ -6,8 +6,8 @@ import {
 } from '../../_lib/painelCrypto.js';
 import {
   CollectEventSchema,
-  normalizeReferrerHost,
   parseUserAgentSummary,
+  resolveOriginAttribution,
   sanitizeTargetHref
 } from '../../_lib/painelValidation.js';
 import {
@@ -51,16 +51,26 @@ export async function onRequestPost({ env = {}, request }) {
     return jsonNoStore({ error: 'Evento inválido.' }, 400);
   }
 
-  const uaSummary = parseUserAgentSummary(request.headers.get('User-Agent') || '');
+  const userAgent = request.headers.get('User-Agent') || '';
+  const uaSummary = parseUserAgentSummary(userAgent);
   const reqHost = new URL(request.url).hostname;
+  const originMeta = resolveOriginAttribution({
+    utmSource: parsed.data.utmSource,
+    adClickTag: parsed.data.adClickTag,
+    referrer: parsed.data.referrer,
+    userAgent,
+    requestHost: reqHost
+  });
   const cf = request.cf || {};
 
   try {
     await persistCollectEvent(env.ANALYTICS_DB, parsed.data, {
       ...uaSummary,
-      referrerHost: normalizeReferrerHost(parsed.data.referrer, reqHost),
+      ...originMeta,
       safeTargetUrl: sanitizeTargetHref(parsed.data.targetUrl || ''),
       country: String(cf.country || '').slice(0, 8),
+      region: String(cf.region || '').slice(0, 80),
+      regionCode: String(cf.regionCode || '').slice(0, 12),
       city: String(cf.city || '').slice(0, 80)
     });
     return jsonNoStore({ ok: true }, 202);

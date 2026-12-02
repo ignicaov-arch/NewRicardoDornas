@@ -1,114 +1,131 @@
 import { resolveDateBounds } from './painelDateRange.js';
 import { PAINEL_SQL } from './painelQueries.js';
 
-function calcDeltaPercent(curr, prev) {
-  if (!prev) return curr > 0 ? 100 : 0;
-  return Number((((curr - prev) / prev) * 100).toFixed(1));
-}
+const calcDelta = (curr, prev) => (!prev ? (curr > 0 ? 100 : 0) : Number((((curr - prev) / prev) * 100).toFixed(1)));
+const p75 = (vals) => (vals.length ? vals[Math.min(vals.length - 1, Math.floor((vals.length - 1) * 0.75))] : null);
 
-function p75FromSorted(values) {
-  if (!values.length) return null;
-  const idx = Math.min(values.length - 1, Math.floor((values.length - 1) * 0.75));
-  return values[idx];
+function pvArgs(f, s, e) {
+  const d = f.device || 'all', o = f.source || 'all', r = f.region || 'all', b = f.buttonId || 'all';
+  return [s, e, d, d, o, o, r, r, b, b, s, e];
 }
-
-function pvBindArgs(filters, startIso, endIso) {
-  const dev = filters.device || 'all';
-  const src = filters.source || 'all';
-  const btn = filters.buttonId || 'all';
-  return [startIso, endIso, dev, dev, src, src, btn, btn, startIso, endIso];
+function ckArgs(f, s, e) {
+  const d = f.device || 'all', o = f.source || 'all', r = f.region || 'all', b = f.buttonId || 'all';
+  return [s, e, d, d, o, o, r, r, b, b];
 }
-
-function ckBindArgs(filters, startIso, endIso) {
-  const dev = filters.device || 'all';
-  const src = filters.source || 'all';
-  const btn = filters.buttonId || 'all';
-  return [startIso, endIso, dev, dev, src, src, btn, btn];
+function faqArgs(f, s, e) {
+  const d = f.device || 'all', o = f.source || 'all', r = f.region || 'all';
+  return [s, e, d, d, o, o, r, r];
 }
 
 export async function queryPainelMetrics(db, filters) {
-  const bounds = resolveDateBounds(filters);
-  const currPv = pvBindArgs(filters, bounds.startIso, bounds.endIso);
-  const prevPvArgs = pvBindArgs(filters, bounds.prevStartIso, bounds.prevEndIso);
-  const currCk = ckBindArgs(filters, bounds.startIso, bounds.endIso);
-  const prevCkArgs = ckBindArgs(filters, bounds.prevStartIso, bounds.prevEndIso);
+  const b = resolveDateBounds(filters);
+  const cPv = pvArgs(filters, b.startIso, b.endIso), pPv = pvArgs(filters, b.prevStartIso, b.prevEndIso);
+  const cCk = ckArgs(filters, b.startIso, b.endIso), pCk = ckArgs(filters, b.prevStartIso, b.prevEndIso);
+  const cFaq = faqArgs(filters, b.startIso, b.endIso);
 
-  const [pvSummary, ckSummary, prevPv, prevCk, dailyPv, dailyCk, linksRes, devicesRes, browsersRes, sourcesRes, ckBySrcRes, citiesRes, vitalsRes, recentRes, optSources, optButtons] = await Promise.all([
-    db.prepare(PAINEL_SQL.pvSummary).bind(...currPv).first(),
-    db.prepare(PAINEL_SQL.ckSummary).bind(...currCk).first(),
-    db.prepare(PAINEL_SQL.prevPv).bind(...prevPvArgs).first(),
-    db.prepare(PAINEL_SQL.prevCk).bind(...prevCkArgs).first(),
-    db.prepare(PAINEL_SQL.dailyPv).bind(...currPv).all(),
-    db.prepare(PAINEL_SQL.dailyCk).bind(...currCk).all(),
-    db.prepare(PAINEL_SQL.linkRanking).bind(...currCk).all(),
-    db.prepare(PAINEL_SQL.devices).bind(...currPv).all(),
-    db.prepare(PAINEL_SQL.browsers).bind(...currPv).all(),
-    db.prepare(PAINEL_SQL.sources).bind(...currPv).all(),
-    db.prepare(PAINEL_SQL.clicksBySource).bind(...currCk).all(),
-    db.prepare(PAINEL_SQL.cities).bind(...currPv).all(),
-    db.prepare(PAINEL_SQL.vitals).bind(...currPv).all(),
-    db.prepare(PAINEL_SQL.recentClicks).bind(...currCk).all(),
+  const [pvS, ckS, prevPv, prevCk, dPv, dCk, links, faqs, devs, brws, srcPv, srcCk, regPv, regCk, ctyPv, ctyCk, vitals, recent, optSrc, optReg, optBtn] = await Promise.all([
+    db.prepare(PAINEL_SQL.pvSummary).bind(...cPv).first(),
+    db.prepare(PAINEL_SQL.ckSummary).bind(...cCk).first(),
+    db.prepare(PAINEL_SQL.prevPv).bind(...pPv).first(),
+    db.prepare(PAINEL_SQL.prevCk).bind(...pCk).first(),
+    db.prepare(PAINEL_SQL.dailyPv).bind(...cPv).all(),
+    db.prepare(PAINEL_SQL.dailyCk).bind(...cCk).all(),
+    db.prepare(PAINEL_SQL.linkRanking).bind(...cCk).all(),
+    db.prepare(PAINEL_SQL.faqRanking).bind(...cFaq).all(),
+    db.prepare(PAINEL_SQL.devices).bind(...cPv).all(),
+    db.prepare(PAINEL_SQL.browsers).bind(...cPv).all(),
+    db.prepare(PAINEL_SQL.sourcesPv).bind(...cPv).all(),
+    db.prepare(PAINEL_SQL.sourcesCk).bind(...cCk).all(),
+    db.prepare(PAINEL_SQL.regionsPv).bind(...cPv).all(),
+    db.prepare(PAINEL_SQL.regionsCk).bind(...cCk).all(),
+    db.prepare(PAINEL_SQL.citiesPv).bind(...cPv).all(),
+    db.prepare(PAINEL_SQL.citiesCk).bind(...cCk).all(),
+    db.prepare(PAINEL_SQL.vitals).bind(...cPv).all(),
+    db.prepare(PAINEL_SQL.recentClicks).bind(...cCk).all(),
     db.prepare(PAINEL_SQL.optSources).all(),
+    db.prepare(PAINEL_SQL.optRegions).all(),
     db.prepare(PAINEL_SQL.optButtons).all()
   ]);
 
-  const pageviews = Number(pvSummary?.pageviews || 0);
-  const clicks = Number(ckSummary?.clicks || 0);
-  const conversions = Number(ckSummary?.conversions || 0);
-  const ctrPercent = pageviews > 0 ? Number(((clicks / pageviews) * 100).toFixed(1)) : 0;
+  const pageviews = Number(pvS?.pageviews || 0), clicks = Number(ckS?.clicks || 0), whatsappClicks = Number(ckS?.whatsapp_clicks || 0);
+  const faqList = (faqs.results || []).map((r) => ({ faqId: r.faqId, question: r.question, clicks: Number(r.clicks || 0) }));
+  const faqClicks = faqList.reduce((acc, f) => acc + f.clicks, 0);
 
-  const pvByDay = new Map((dailyPv.results || []).map((r) => [r.day, Number(r.pageviews || 0)]));
-  const ckByDay = new Map((dailyCk.results || []).map((r) => [r.day, Number(r.clicks || 0)]));
-  const ckSourceMap = new Map((ckBySrcRes.results || []).map((r) => [r.source, Number(r.clicks || 0)]));
-  const vitalRows = vitalsRes.results || [];
-  const sortNums = (k) => vitalRows.map((r) => r[k]).filter((v) => typeof v === 'number').sort((a, b) => a - b);
+  const pvDayMap = new Map((dPv.results || []).map((r) => [r.day, Number(r.pageviews || 0)]));
+  const ckDayMap = new Map((dCk.results || []).map((r) => [r.day, { clicks: Number(r.clicks || 0), wpp: Number(r.whatsapp_clicks || 0) }]));
+  const srcCkMap = new Map((srcCk.results || []).map((r) => [r.origin, { clicks: Number(r.clicks || 0), wpp: Number(r.whatsappClicks || 0) }]));
+  const regCkMap = new Map((regCk.results || []).map((r) => [r.region, Number(r.clicks || 0)]));
+  const ctyCkMap = new Map((ctyCk.results || []).map((r) => [r.city, Number(r.clicks || 0)]));
+  const vRows = vitals.results || [];
+  const sortNums = (k) => vRows.map((r) => r[k]).filter((v) => typeof v === 'number').sort((a, z) => a - z);
 
   return {
-    period: { from: bounds.fromDate, to: bounds.toDate, days: bounds.dayKeys.length },
+    period: { from: b.fromDate, to: b.toDate, days: b.dayKeys.length },
     kpis: {
       pageviews,
-      uniqueVisitors: Number(pvSummary?.unique_visitors || 0),
+      uniqueVisitors: Number(pvS?.unique_visitors || 0),
       clicks,
-      ctrPercent,
-      conversions,
-      conversionSharePercent: clicks > 0 ? Number(((conversions / clicks) * 100).toFixed(1)) : 0,
-      avgDurationSeconds: Math.round(Number(pvSummary?.avg_duration || 0)),
-      avgScrollDepth: Math.round(Number(pvSummary?.avg_scroll || 0)),
-      avgTimeToClickSeconds: Number(Number(ckSummary?.avg_ttc || 0).toFixed(1)),
+      ctrPercent: pageviews > 0 ? Number(((clicks / pageviews) * 100).toFixed(1)) : 0,
+      whatsappClicks,
+      whatsappSharePercent: clicks > 0 ? Number(((whatsappClicks / clicks) * 100).toFixed(1)) : 0,
+      conversions: Number(ckS?.conversions || 0),
+      faqClicks,
+      avgDurationSeconds: Math.round(Number(pvS?.avg_duration || 0)),
+      avgScrollDepth: Math.round(Number(pvS?.avg_scroll || 0)),
+      avgTimeToClickSeconds: Number(Number(ckS?.avg_ttc || 0).toFixed(1)),
       deltas: {
-        pageviews: calcDeltaPercent(pageviews, Number(prevPv?.pageviews || 0)),
-        clicks: calcDeltaPercent(clicks, Number(prevCk?.clicks || 0)),
-        conversions: calcDeltaPercent(conversions, Number(prevCk?.conversions || 0))
+        pageviews: calcDelta(pageviews, Number(prevPv?.pageviews || 0)),
+        clicks: calcDelta(clicks, Number(prevCk?.clicks || 0)),
+        whatsapp: calcDelta(whatsappClicks, Number(prevCk?.whatsapp_clicks || 0))
       }
     },
-    dailySeries: bounds.dayKeys.map((day) => ({ day, pageviews: pvByDay.get(day) || 0, clicks: ckByDay.get(day) || 0 })),
-    linkRanking: (linksRes.results || []).map((r) => ({ ...r, clicks: Number(r.clicks || 0), sharePercent: clicks > 0 ? Number(((Number(r.clicks || 0) / clicks) * 100).toFixed(1)) : 0 })),
-    devices: devicesRes.results || [],
-    browsers: browsersRes.results || [],
-    sources: (sourcesRes.results || []).map((s) => {
-      const pv = Number(s.pageviews || 0);
-      const ck = ckSourceMap.get(s.source) || 0;
-      return { source: s.source, pageviews: pv, clicks: ck, ctrPercent: pv > 0 ? Number(((ck / pv) * 100).toFixed(1)) : 0 };
-    }),
-    cities: citiesRes.results || [],
-    webVitals: {
-      sampleCount: vitalRows.length,
-      lcpMs: p75FromSorted(sortNums('lcp_ms')),
-      inpMs: p75FromSorted(sortNums('inp_ms')),
-      clsMilli: p75FromSorted(sortNums('cls_milli')),
-      ttfbMs: p75FromSorted(sortNums('ttfb_ms'))
+    scrollFunnel: {
+      totalSessions: pageviews,
+      s25: Number(pvS?.s25 || 0),
+      s50: Number(pvS?.s50 || 0),
+      s75: Number(pvS?.s75 || 0),
+      s100: Number(pvS?.s100 || 0)
     },
-    recentClicks: recentRes.results || [],
+    dailySeries: b.dayKeys.map((day) => ({
+      day,
+      pageviews: pvDayMap.get(day) || 0,
+      clicks: ckDayMap.get(day)?.clicks || 0,
+      whatsappClicks: ckDayMap.get(day)?.wpp || 0
+    })),
+    linkRanking: (links.results || []).map((r) => ({
+      buttonId: r.buttonId, label: r.label, category: r.category,
+      isWhatsapp: Boolean(r.isWhatsapp) || /whatsapp/i.test(String(r.buttonId)),
+      clicks: Number(r.clicks || 0),
+      sharePercent: clicks > 0 ? Number(((Number(r.clicks || 0) / clicks) * 100).toFixed(1)) : 0,
+      avgTimeSec: Number(r.avgTimeSec || 0)
+    })),
+    faqRanking: faqList,
+    devices: devs.results || [],
+    browsers: brws.results || [],
+    origins: (srcPv.results || []).map((s) => {
+      const pv = Number(s.pageviews || 0), ck = srcCkMap.get(s.origin)?.clicks || 0, wpp = srcCkMap.get(s.origin)?.wpp || 0;
+      return { origin: s.origin, utmMedium: s.utmMedium || '', utmCampaign: s.utmCampaign || '', pageviews: pv, clicks: ck, whatsappClicks: wpp, ctrPercent: pv > 0 ? Number(((ck / pv) * 100).toFixed(1)) : 0 };
+    }),
+    regions: (regPv.results || []).map((r) => ({
+      region: r.region, regionCode: r.regionCode || '', country: r.country || '-',
+      pageviews: Number(r.pageviews || 0), clicks: regCkMap.get(r.region) || 0
+    })),
+    cities: (ctyPv.results || []).map((c) => ({
+      city: c.city, regionCode: c.regionCode || '-', country: c.country || '-',
+      pageviews: Number(c.pageviews || 0), clicks: ctyCkMap.get(c.city) || 0
+    })),
+    webVitals: { sampleCount: vRows.length, lcpMs: p75(sortNums('lcp_ms')), inpMs: p75(sortNums('inp_ms')), clsMilli: p75(sortNums('cls_milli')), ttfbMs: p75(sortNums('ttfb_ms')) },
+    recentClicks: recent.results || [],
     filterOptions: {
-      sources: (optSources.results || []).map((r) => r.source).filter(Boolean),
-      buttons: optButtons.results || []
+      sources: (optSrc.results || []).map((r) => r.source).filter(Boolean),
+      regions: (optReg.results || []).map((r) => r.region).filter(Boolean),
+      buttons: optBtn.results || []
     }
   };
 }
 
 export async function queryPainelExportRows(db, filters) {
-  const bounds = resolveDateBounds(filters);
-  const currCk = ckBindArgs(filters, bounds.startIso, bounds.endIso);
-  const res = await db.prepare(PAINEL_SQL.exportRows).bind(...currCk).all();
+  const b = resolveDateBounds(filters);
+  const res = await db.prepare(PAINEL_SQL.exportRows).bind(...ckArgs(filters, b.startIso, b.endIso)).all();
   return res.results || [];
 }

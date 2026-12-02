@@ -1,67 +1,64 @@
 import {
-  formatCategoryLabel,
   formatDeviceLabel,
-  formatEventTimeBrt
+  formatDuration,
+  formatEventTimeBrt,
+  formatOriginLabel
 } from '../../domain/painel/metricsSelectors';
-import type { RecentClickItem } from '../../domain/painel/types';
+import type { PainelRecentClick } from '../../domain/painel/types';
 
-interface PainelRecentEventsProps {
-  clicks: RecentClickItem[];
+interface Props {
+  clicks: PainelRecentClick[];
 }
 
-export function PainelRecentEvents({ clicks }: PainelRecentEventsProps) {
+export default function PainelRecentEvents({ clicks }: Props) {
   return (
-    <article className="pn-card">
+    <section className="pn-card" aria-label="Últimos cliques registrados">
       <div className="pn-card-head">
-        <h2 className="pn-card-title">Cliques Recentes</h2>
-        <span style={{ fontSize: '0.8rem', color: 'var(--rd-ink-muted)' }}>
-          {clicks.length === 1
-            ? 'Último 1 registro (sem PII)'
-            : `Últimos ${clicks.length} registros (sem PII)`}
-        </span>
+        <h2 className="pn-card-title">Últimos Cliques no LinkBio</h2>
+        <span className="pn-card-meta">Dados anônimos em tempo real</span>
       </div>
 
       {clicks.length === 0 ? (
-        <div className="pn-empty">
-          <p style={{ margin: '0 0 0.3rem', fontWeight: 700, color: 'var(--rd-navy)' }}>
-            Nenhum evento recente para os filtros selecionados
-          </p>
-          <p style={{ margin: 0, fontSize: '0.84rem' }}>
-            Ajuste o período ou os filtros acima para visualizar novos registros.
-          </p>
-        </div>
+        <div className="pn-empty">Nenhum clique registrado neste filtro até o momento.</div>
       ) : (
         <div className="pn-scroll-area">
-          <table className="rd-table">
+          <table className="pn-table">
             <thead>
               <tr>
-                <th>Horário (BRT)</th>
-                <th>Canal</th>
-                <th>Categoria</th>
+                <th>Botão / Link</th>
+                <th>De Onde Veio</th>
+                <th>Região / Cidade</th>
                 <th>Dispositivo</th>
-                <th>Origem</th>
-                <th>Localidade</th>
                 <th>Tempo</th>
+                <th className="is-right">Data e Hora</th>
               </tr>
             </thead>
             <tbody>
-              {clicks.map((c) => (
-                <tr key={c.id}>
-                  <td style={{ whiteSpace: 'nowrap' }}>{formatEventTimeBrt(c.createdAt)}</td>
-                  <td style={{ fontWeight: 600, color: 'var(--rd-navy)' }}>{c.label}</td>
-                  <td>{formatCategoryLabel(c.category)}</td>
-                  <td>{formatDeviceLabel(c.device)}</td>
-                  <td>{c.source}</td>
-                  <td>{c.city} ({c.country})</td>
-                  <td>{c.timeToClickSec}s</td>
-                </tr>
-              ))}
+              {clicks.map((item) => {
+                const isWa = Boolean(item.isWhatsapp);
+                const locLabel = item.region
+                  ? `${item.city} · ${item.region}`
+                  : `${item.city} · ${item.country}`;
+                return (
+                  <tr key={item.id}>
+                    <td>
+                      <span className="pn-row-left">
+                        <span>{item.label}</span>
+                        {isWa && <span className="pn-wa-tag">WhatsApp</span>}
+                      </span>
+                    </td>
+                    <td>{formatOriginLabel(item.source)}</td>
+                    <td>{locLabel}</td>
+                    <td>{formatDeviceLabel(item.device)}</td>
+                    <td>{formatDuration(item.timeToClickSec)}</td>
+                    <td className="is-right">{formatEventTimeBrt(item.createdAt)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
       )}
-    </article>
+    </section>
   );
 }
-
-export default PainelRecentEvents;

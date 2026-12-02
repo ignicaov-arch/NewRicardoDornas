@@ -1,52 +1,77 @@
+import { useState } from 'react';
 import {
-  formatCategoryLabel,
-  formatInt,
-  formatPercent
+  formatDuration,
+  formatNumber,
+  formatPercent,
+  mergeLinkCatalogWithRanking
 } from '../../domain/painel/metricsSelectors';
-import type { LinkRankingItem } from '../../domain/painel/types';
+import type { PainelLinkMetric } from '../../domain/painel/types';
 
-interface PainelLinkRankingProps {
-  items: LinkRankingItem[];
+interface Props {
+  links: PainelLinkMetric[];
   selectedButtonId: string;
   onSelectButton: (buttonId: string) => void;
 }
 
-export function PainelLinkRanking({
-  items,
-  selectedButtonId,
-  onSelectButton
-}: PainelLinkRankingProps) {
-  const maxClicks = Math.max(1, ...items.map((item) => item.clicks));
+type LinkTab = 'all' | 'active' | 'whatsapp';
+
+export default function PainelLinkRanking({ links, selectedButtonId, onSelectButton }: Props) {
+  const [tab, setTab] = useState<LinkTab>('all');
+  const fullCatalog = mergeLinkCatalogWithRanking(links);
+  const filtered = fullCatalog.filter((item) => {
+    if (tab === 'active') return item.clicks > 0;
+    if (tab === 'whatsapp') return item.isWhatsapp;
+    return true;
+  });
+  const maxClicks = Math.max(1, ...fullCatalog.map((item) => item.clicks));
 
   return (
     <article className="pn-card">
       <div className="pn-card-head">
-        <h2 className="pn-card-title">Cliques por Canal do LinkBio</h2>
-        {selectedButtonId !== 'all' ? (
-          <button
-            type="button"
-            className="pn-chip"
-            style={{ minHeight: '36px', fontSize: '0.78rem', padding: '0.25rem 0.75rem' }}
-            onClick={() => onSelectButton('all')}
-          >
-            Mostrar todos
-          </button>
-        ) : null}
-      </div>
-
-      {items.length === 0 ? (
-        <div className="pn-empty">
-          <p style={{ margin: '0 0 0.35rem', fontWeight: 700, color: 'var(--rd-navy)' }}>
-            Ainda sem cliques neste recorte
-          </p>
-          <p style={{ margin: 0, fontSize: '0.84rem' }}>
-            Assim que visitantes interagirem com os links do LinkBio, o ranking aparecerá aqui.
+        <div>
+          <h2 className="pn-card-title">Cliques em Cada Botão e Link</h2>
+          <p className="pn-card-sub">
+            Todos os botões rastreados · role ou toque para filtrar
           </p>
         </div>
+
+        <div className="pn-seg-tabs" role="tablist" aria-label="Filtrar botões">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'all'}
+            className={`pn-seg-tab${tab === 'all' ? ' is-active' : ''}`}
+            onClick={() => setTab('all')}
+          >
+            {`Todos (${fullCatalog.length})`}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'active'}
+            className={`pn-seg-tab${tab === 'active' ? ' is-active' : ''}`}
+            onClick={() => setTab('active')}
+          >
+            Com cliques
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={tab === 'whatsapp'}
+            className={`pn-seg-tab${tab === 'whatsapp' ? ' is-active' : ''}`}
+            onClick={() => setTab('whatsapp')}
+          >
+            WhatsApp
+          </button>
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="pn-empty">Nenhum botão com cliques neste filtro ainda.</div>
       ) : (
-        <div style={{ display: 'grid', gap: '0.45rem' }}>
-          {items.map((item) => {
-            const widthPct = Math.max(4, Math.round((item.clicks / maxClicks) * 100));
+        <div className="pn-rank-scroll">
+          {filtered.map((item) => {
+            const pctWidth = item.clicks > 0 ? Math.max(4, Math.round((item.clicks / maxClicks) * 100)) : 0;
             const isSelected = selectedButtonId === item.buttonId;
             return (
               <button
@@ -55,25 +80,26 @@ export function PainelLinkRanking({
                 className={`pn-bar-row${isSelected ? ' is-selected' : ''}`}
                 onClick={() => onSelectButton(isSelected ? 'all' : item.buttonId)}
               >
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    gap: '0.5rem',
-                    fontSize: '0.85rem'
-                  }}
-                >
-                  <span style={{ fontWeight: 700, color: 'var(--rd-navy)' }}>{item.label}</span>
-                  <span style={{ fontWeight: 700, color: 'var(--rd-teal)', whiteSpace: 'nowrap' }}>
-                    {formatInt(item.clicks)} ({formatPercent(item.sharePercent)})
+                <div className="pn-row-top">
+                  <span className="pn-row-left">
+                    <span className="pn-row-title">{item.label}</span>
+                    {item.isWhatsapp && <span className="pn-wa-tag">WhatsApp</span>}
+                  </span>
+                  <span className="pn-row-metric">
+                    {item.clicks > 0
+                      ? `${formatNumber(item.clicks)} (${formatPercent(item.sharePercent)}) · ${formatDuration(item.avgTimeSec)}`
+                      : '0 cliques'}
                   </span>
                 </div>
                 <div className="pn-bar-track">
-                  <div className="pn-bar-fill" style={{ width: `${widthPct}%` }} />
+                  <div
+                    className="pn-bar-fill"
+                    style={{
+                      width: `${pctWidth}%`,
+                      backgroundColor: item.isWhatsapp ? '#047857' : undefined
+                    }}
+                  />
                 </div>
-                <span style={{ fontSize: '0.75rem', color: 'var(--rd-ink-muted)' }}>
-                  {formatCategoryLabel(item.category)} · Tempo médio até clique: {item.avgTimeSec}s
-                </span>
               </button>
             );
           })}
@@ -82,5 +108,3 @@ export function PainelLinkRanking({
     </article>
   );
 }
-
-export default PainelLinkRanking;

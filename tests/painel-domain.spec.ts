@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   buildMetricsQueryString,
+  computeScrollFunnelSteps,
   createDefaultFilters,
   evaluateWebVital,
   formatCategoryLabel,
@@ -10,8 +11,12 @@ import {
   formatDuration,
   formatEventTimeBrt,
   formatInt,
+  formatOriginLabel,
   formatPercent,
-  hasActiveFilters
+  hasActiveFilters,
+  mergeFaqCatalogWithRanking,
+  mergeLinkCatalogWithRanking,
+  sanitizePainelHref
 } from '../src/domain/painel/metricsSelectors';
 
 describe('Domínio do Painel de Performance: seletores e formatadores', () => {
@@ -26,11 +31,12 @@ describe('Domínio do Painel de Performance: seletores e formatadores', () => {
       to: '2026-11-30',
       device: 'mobile' as const,
       source: 'instagram',
+      region: 'Minas Gerais',
       buttonId: 'agendar-bh-whatsapp'
     };
     expect(hasActiveFilters(custom)).toBe(true);
     expect(buildMetricsQueryString(custom)).toBe(
-      'range=custom&from=2026-11-01&to=2026-11-30&device=mobile&source=instagram&buttonId=agendar-bh-whatsapp'
+      'range=custom&from=2026-11-01&to=2026-11-30&device=mobile&source=instagram&region=Minas+Gerais&buttonId=agendar-bh-whatsapp'
     );
   });
 
@@ -83,6 +89,27 @@ describe('Domínio do Painel de Performance: seletores e formatadores', () => {
     expect(formatCategoryLabel('prova_social')).toBe('Avaliações');
     expect(formatCategoryLabel('conteudo')).toBe('Conteúdo');
     expect(formatCategoryLabel('especialidade')).toBe('Especialidade');
+    expect(formatCategoryLabel('faq')).toBe('Dúvidas (FAQ)');
     expect(formatCategoryLabel('desconhecida')).toBe('Outros');
+    expect(formatOriginLabel('instagram')).toContain('Instagram');
+  });
+
+  it('calcula funil de rolagem e consolida catálogos completos de links e FAQ', () => {
+    const steps = computeScrollFunnelSteps({ totalSessions: 10, s25: 8, s50: 6, s75: 4, s100: 2 });
+    expect(steps.map((s) => s.percent)).toEqual([80, 60, 40, 20]);
+
+    const links = mergeLinkCatalogWithRanking([
+      { buttonId: 'whatsapp-float', label: 'WhatsApp Flutuante', category: 'agendamento', isWhatsapp: true, clicks: 4, sharePercent: 100, avgTimeSec: 5 }
+    ]);
+    expect(links.length).toBeGreaterThanOrEqual(18);
+    expect(links[0].buttonId).toBe('whatsapp-float');
+
+    const faqs = mergeFaqCatalogWithRanking([{ faqId: 'faq-3', question: 'O Dr. Ricardo Dornas realiza teleconsulta on-line?', clicks: 3 }]);
+    expect(faqs.length).toBe(5);
+    expect(faqs[0].clicks).toBe(3);
+
+    expect(sanitizePainelHref('javascript:alert(1)')).toBe('#');
+    expect(sanitizePainelHref('/api/painel/export?range=30d')).toBe('/api/painel/export?range=30d');
+    expect(sanitizePainelHref('https://newricardodornas.pages.dev/painel')).toBe('https://newricardodornas.pages.dev/painel');
   });
 });

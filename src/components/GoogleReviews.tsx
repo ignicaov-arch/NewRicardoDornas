@@ -48,6 +48,9 @@ function ReviewCard({ review, index, isClone = false }: { review: GoogleReviewIt
       className="review-card review-card--compact"
       tabIndex={isClone ? -1 : 0}
       role="button"
+      data-track-id="ler-depoimento-google"
+      data-track-label="Depoimento de Paciente (Carrossel)"
+      data-track-category="prova_social"
       aria-hidden={isClone ? 'true' : undefined}
       aria-label={isClone ? undefined : `Ler avaliação completa de ${review.authorName}`}
       data-clone={isClone ? 'true' : undefined}
@@ -129,6 +132,9 @@ export function GoogleReviews() {
             rel="noopener noreferrer"
             className="rd-nav-pill text-current"
             style={{ color: '#154A63' }}
+            data-track-id="ver-avaliacoes-google"
+            data-track-label="Ver Avaliações no Google"
+            data-track-category="prova_social"
           >
             <span>Ver no Google</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

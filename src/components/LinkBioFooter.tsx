@@ -31,6 +31,9 @@ export function LinkBioFooter() {
           href="/linkbio"
           className="rd-footer__pill text-white"
           style={{ color: '#ffffff' }}
+          data-track-id="footer-linkbio"
+          data-track-label="Rodapé: LinkBio Oficial"
+          data-track-category="conteudo"
         >
           LinkBio Oficial
         </a>
@@ -40,6 +43,9 @@ export function LinkBioFooter() {
           rel="noopener noreferrer"
           className="rd-footer__pill text-white"
           style={{ color: '#ffffff' }}
+          data-track-id="footer-site-completo"
+          data-track-label="Rodapé: Site Completo"
+          data-track-category="conteudo"
         >
           Site Completo
         </a>
@@ -49,6 +55,9 @@ export function LinkBioFooter() {
           rel="noopener noreferrer"
           className="rd-footer__pill text-white"
           style={{ color: '#ffffff' }}
+          data-track-id="footer-linkedin"
+          data-track-label="Rodapé: LinkedIn"
+          data-track-category="conteudo"
         >
           LinkedIn
         </a>
@@ -56,6 +65,9 @@ export function LinkBioFooter() {
           href="/politica-de-privacidade"
           className="rd-footer__pill text-white"
           style={{ color: '#ffffff' }}
+          data-track-id="footer-privacidade"
+          data-track-label="Rodapé: Privacidade LGPD"
+          data-track-category="outros"
         >
           Privacidade LGPD
         </a>

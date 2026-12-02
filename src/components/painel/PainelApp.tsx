@@ -6,144 +6,181 @@ import {
   getExportCsvUrl,
   logoutPainel
 } from '../../api/painelApi';
-import { createDefaultFilters } from '../../domain/painel/metricsSelectors';
+import { DEFAULT_PAINEL_FILTERS } from '../../domain/painel/metricsSelectors';
 import type {
-  PainelFilters as PainelFiltersState,
+  PainelFilters as FilterState,
   PainelMetricsResponse,
   ReviewsHealthSnapshot
 } from '../../domain/painel/types';
 import PainelAuthGate from './PainelAuthGate';
 import PainelBreakdowns from './PainelBreakdowns';
-import PainelFiltersBar from './PainelFilters';
+import PainelFaqMetrics from './PainelFaqMetrics';
+import PainelFilters from './PainelFilters';
 import PainelHeader from './PainelHeader';
 import PainelKpis from './PainelKpis';
 import PainelLinkRanking from './PainelLinkRanking';
+import PainelOriginGeo from './PainelOriginGeo';
 import PainelRecentEvents from './PainelRecentEvents';
+import PainelScrollFunnel from './PainelScrollFunnel';
 import PainelTrendChart from './PainelTrendChart';
 
-export function PainelApp() {
-  const [authStatus, setAuthStatus] = useState<'checking' | 'locked' | 'unlocked'>('checking');
-  const [filters, setFilters] = useState<PainelFiltersState>(createDefaultFilters);
-  const [metrics, setMetrics] = useState<PainelMetricsResponse | null>(null);
+type AuthState = 'checking' | 'locked' | 'authenticated';
+
+export default function PainelApp() {
+  const [authState, setAuthState] = useState<AuthState>('checking');
+  const [filters, setFilters] = useState<FilterState>(DEFAULT_PAINEL_FILTERS);
+  const [data, setData] = useState<PainelMetricsResponse | null>(null);
   const [reviewsHealth, setReviewsHealth] = useState<ReviewsHealthSnapshot | null>(null);
   const [loading, setLoading] = useState(false);
-  const [loadError, setLoadError] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [refreshTick, setRefreshTick] = useState(0);
 
-  useEffect(() => {
-    let active = true;
-    checkPainelSession().then((ok) => {
-      if (active) setAuthStatus(ok ? 'unlocked' : 'locked');
-    });
-    return () => {
-      active = false;
-    };
+  const loadSession = useCallback(async () => {
+    const ok = await checkPainelSession();
+    setAuthState(ok ? 'authenticated' : 'locked');
   }, []);
 
-  const loadDashboard = useCallback(
-    async (signal?: AbortSignal) => {
-      if (authStatus !== 'unlocked') return;
-      setLoading(true);
-      setLoadError('');
-      const [metricsRes, revRes] = await Promise.all([
-        fetchPainelMetrics(filters, signal),
+  useEffect(() => {
+    void loadSession();
+  }, [loadSession]);
+
+  useEffect(() => {
+    if (authState !== 'authenticated') return;
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') setRefreshTick((n) => n + 1);
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [authState]);
+
+  useEffect(() => {
+    if (authState !== 'authenticated') return;
+    if (filters.range === 'custom' && (!filters.from || !filters.to)) return;
+    const controller = new AbortController();
+    setLoading(true);
+    setErrorMsg('');
+
+    void (async () => {
+      const [metricsRes, reviewsRes] = await Promise.all([
+        fetchPainelMetrics(filters, controller.signal),
         fetchReviewsHealth()
       ]);
-      if (signal?.aborted) return;
+      if (controller.signal.aborted) return;
       setLoading(false);
       if (metricsRes.status === 401) {
-        setAuthStatus('locked');
-        setMetrics(null);
+        setAuthState('locked');
         return;
       }
       if (!metricsRes.data) {
-        setLoadError(metricsRes.error || 'Erro ao carregar métricas.');
+        setErrorMsg(metricsRes.error || 'Falha ao carregar os indicadores.');
         return;
       }
-      setMetrics(metricsRes.data);
-      if (revRes) setReviewsHealth(revRes);
-    },
-    [authStatus, filters]
-  );
+      setData(metricsRes.data);
+      if (reviewsRes) setReviewsHealth(reviewsRes);
+    })();
 
-  useEffect(() => {
-    if (authStatus !== 'unlocked') return;
-    const ctrl = new AbortController();
-    void loadDashboard(ctrl.signal);
-    return () => {
-      ctrl.abort();
-    };
-  }, [authStatus, loadDashboard]);
+    return () => controller.abort();
+  }, [authState, filters, refreshTick]);
 
-  async function handleLogout() {
+  const handleLogout = async () => {
     await logoutPainel();
-    setMetrics(null);
-    setAuthStatus('locked');
-  }
+    setData(null);
+    setAuthState('locked');
+  };
 
-  if (authStatus === 'checking') {
+  if (authState === 'checking') {
     return (
-      <div className="pn-gate-wrap">
-        <div className="pn-gate-card" style={{ textAlign: 'center' }}>
-          <p style={{ margin: 0, fontWeight: 600, color: 'var(--rd-navy)' }}>
-            Verificando sessão salva...
-          </p>
-        </div>
+      <div className="pn-shell">
+        <div className="pn-card pn-loading-card">Validando sessão segura...</div>
       </div>
     );
   }
 
-  if (authStatus === 'locked') {
-    return <PainelAuthGate onAuthenticated={() => setAuthStatus('unlocked')} />;
+  if (authState === 'locked') {
+    return <PainelAuthGate onAuthenticated={() => setAuthState('authenticated')} />;
   }
 
-  const periodLabel = metrics ? `${metrics.period.from} até ${metrics.period.to}` : 'Carregando';
+  const hasActiveFilter =
+    filters.device !== 'all' || filters.source !== 'all' || filters.region !== 'all' || filters.buttonId !== 'all';
 
   return (
     <div className="pn-shell">
       <PainelHeader
-        periodLabel={periodLabel}
+        period={data?.period}
+        reviewsHealth={reviewsHealth}
+        exportUrl={getExportCsvUrl(filters)}
         loading={loading}
-        exportHref={getExportCsvUrl(filters)}
-        onRefresh={() => void loadDashboard()}
-        onLogout={() => void handleLogout()}
+        onRefresh={() => setRefreshTick((n) => n + 1)}
+        onLogout={handleLogout}
       />
 
-      <PainelFiltersBar
+      <PainelFilters
         filters={filters}
-        availableSources={metrics?.filterOptions.sources || []}
-        availableButtons={metrics?.filterOptions.buttons || []}
+        sources={data?.filterOptions.sources || []}
+        regions={data?.filterOptions.regions || []}
+        buttons={data?.filterOptions.buttons || []}
         onChange={setFilters}
       />
 
-      {loadError ? (
-        <div className="pn-error-box" role="alert" style={{ marginBottom: '1rem' }}>
-          {loadError}
+      {errorMsg && (
+        <div className="pn-alert-error" role="alert">
+          {errorMsg}
         </div>
-      ) : null}
+      )}
 
-      {metrics ? (
+      {data && (
         <>
-          <PainelKpis data={metrics} />
-          <div className="pn-bento-main">
-            <PainelTrendChart series={metrics.dailySeries} />
+          <PainelKpis
+            kpis={data.kpis}
+            webVitals={data.webVitals}
+            scroll100Count={data.scrollFunnel.s100}
+          />
+
+          <section className="pn-bento-main" aria-label="Evolução diária e ranking completo de cliques">
+            <PainelTrendChart series={data.dailySeries} />
             <PainelLinkRanking
-              items={metrics.linkRanking}
+              links={data.linkRanking}
               selectedButtonId={filters.buttonId}
-              onSelectButton={(buttonId) => setFilters({ ...filters, buttonId })}
+              onSelectButton={(buttonId) => setFilters((prev) => ({ ...prev, buttonId }))}
             />
-          </div>
-          <PainelBreakdowns data={metrics} reviewsHealth={reviewsHealth} />
-          <PainelRecentEvents clicks={metrics.recentClicks} />
+          </section>
+
+          <section className="pn-bento-bi" aria-label="Funil de rolagem e dúvidas frequentes">
+            <PainelScrollFunnel funnel={data.scrollFunnel} />
+            <PainelFaqMetrics faqRanking={data.faqRanking} />
+          </section>
+
+          <PainelOriginGeo
+            origins={data.origins}
+            regions={data.regions}
+            cities={data.cities}
+            selectedSource={filters.source}
+            selectedRegion={filters.region}
+            onSelectSource={(source) => setFilters((prev) => ({ ...prev, source }))}
+            onSelectRegion={(region) => setFilters((prev) => ({ ...prev, region }))}
+          />
+
+          <PainelBreakdowns
+            devices={data.devices}
+            browsers={data.browsers}
+            webVitals={data.webVitals}
+          />
+
+          <PainelRecentEvents clicks={data.recentClicks} />
         </>
-      ) : (
-        <div className="pn-card" style={{ textAlign: 'center', padding: '2.5rem' }}>
-          <p style={{ margin: 0, color: 'var(--rd-ink-muted)' }}>
-            Carregando indicadores do LinkBio...
-          </p>
+      )}
+
+      {hasActiveFilter && (
+        <div className="pn-filter-reset">
+          <button
+            type="button"
+            className="pn-pill-btn"
+            onClick={() => setFilters({ ...DEFAULT_PAINEL_FILTERS, range: filters.range, from: filters.from, to: filters.to })}
+          >
+            Limpar filtros de recorte
+          </button>
         </div>
       )}
     </div>
   );
 }
-
-export default PainelApp;

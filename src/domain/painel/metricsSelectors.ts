@@ -1,33 +1,24 @@
-import type { PainelFilters } from './types';
+import { FAQ_CATALOG, TRACKABLE_LINK_CATALOG } from './catalog';
+import type {
+  PainelFaqMetric,
+  PainelFilters,
+  PainelLinkMetric,
+  PainelScrollFunnel,
+  PainelScrollStep
+} from './types';
 
-const INT_FORMATTER = new Intl.NumberFormat('pt-BR');
-const DEC_FORMATTER = new Intl.NumberFormat('pt-BR', {
-  minimumFractionDigits: 1,
-  maximumFractionDigits: 1
-});
+export * from './metricsFormatters';
+
+export const DEFAULT_PAINEL_FILTERS: PainelFilters = {
+  range: '30d',
+  device: 'all',
+  source: 'all',
+  region: 'all',
+  buttonId: 'all'
+};
 
 export function createDefaultFilters(): PainelFilters {
-  return {
-    range: '30d',
-    from: '',
-    to: '',
-    device: 'all',
-    source: 'all',
-    buttonId: 'all'
-  };
-}
-
-export function buildMetricsQueryString(filters: PainelFilters): string {
-  const qs = new URLSearchParams();
-  qs.set('range', filters.range);
-  if (filters.range === 'custom' && filters.from && filters.to) {
-    qs.set('from', filters.from);
-    qs.set('to', filters.to);
-  }
-  qs.set('device', filters.device || 'all');
-  qs.set('source', filters.source || 'all');
-  qs.set('buttonId', filters.buttonId || 'all');
-  return qs.toString();
+  return { ...DEFAULT_PAINEL_FILTERS };
 }
 
 export function hasActiveFilters(filters: PainelFilters): boolean {
@@ -35,100 +26,72 @@ export function hasActiveFilters(filters: PainelFilters): boolean {
     filters.range !== '30d' ||
     filters.device !== 'all' ||
     filters.source !== 'all' ||
+    filters.region !== 'all' ||
     filters.buttonId !== 'all'
   );
 }
 
-export function formatInt(value: number): string {
-  return INT_FORMATTER.format(Math.round(Number(value) || 0));
-}
-
-export function formatPercent(value: number): string {
-  return `${DEC_FORMATTER.format(Number(value) || 0)}%`;
-}
-
-export function formatDelta(value: number): { text: string; tone: 'up' | 'down' | 'flat' } {
-  const num = Number(value) || 0;
-  if (num > 0.2) return { text: `+${DEC_FORMATTER.format(num)}%`, tone: 'up' };
-  if (num < -0.2) return { text: `${DEC_FORMATTER.format(num)}%`, tone: 'down' };
-  return { text: '0,0%', tone: 'flat' };
-}
-
-export function formatDuration(seconds: number): string {
-  const total = Math.max(0, Math.round(Number(seconds) || 0));
-  const mins = Math.floor(total / 60);
-  const secs = total % 60;
-  if (mins === 0) return `${secs}s`;
-  return `${mins}m ${String(secs).padStart(2, '0')}s`;
-}
-
-export function formatDayLabel(isoDay: string): string {
-  const parts = String(isoDay || '').split('-');
-  if (parts.length !== 3) return isoDay;
-  return `${parts[2]}/${parts[1]}`;
-}
-
-export function formatEventTimeBrt(isoUtc: string): string {
-  const ms = Date.parse(isoUtc || '');
-  if (!Number.isFinite(ms)) return '-';
-  return new Date(ms).toLocaleString('pt-BR', {
-    timeZone: 'America/Sao_Paulo',
-    day: '2-digit',
-    month: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit'
-  });
-}
-
-export type VitalRating = 'good' | 'warn' | 'poor' | 'none';
-
-export function evaluateWebVital(
-  metric: 'lcp' | 'inp' | 'cls' | 'ttfb',
-  rawValue: number | null
-): { display: string; rating: VitalRating; label: string } {
-  if (rawValue === null || !Number.isFinite(rawValue)) {
-    return { display: 'Sem amostras', rating: 'none', label: 'Aguardando' };
+export function buildMetricsQueryString(filters: PainelFilters): string {
+  const params = new URLSearchParams();
+  params.set('range', filters.range);
+  if (filters.range === 'custom' && filters.from && filters.to) {
+    params.set('from', filters.from);
+    params.set('to', filters.to);
   }
-  if (metric === 'lcp') {
-    const display = rawValue >= 1000 ? `${DEC_FORMATTER.format(rawValue / 1000)}s` : `${Math.round(rawValue)}ms`;
-    if (rawValue <= 2500) return { display, rating: 'good', label: 'Bom' };
-    if (rawValue <= 4000) return { display, rating: 'warn', label: 'Atenção' };
-    return { display, rating: 'poor', label: 'Lento' };
+  params.set('device', filters.device);
+  params.set('source', filters.source || 'all');
+  if (filters.region && filters.region !== 'all') {
+    params.set('region', filters.region);
   }
-  if (metric === 'inp') {
-    const display = `${Math.round(rawValue)}ms`;
-    if (rawValue <= 200) return { display, rating: 'good', label: 'Bom' };
-    if (rawValue <= 500) return { display, rating: 'warn', label: 'Atenção' };
-    return { display, rating: 'poor', label: 'Lento' };
-  }
-  if (metric === 'cls') {
-    const score = rawValue / 1000;
-    const display = score.toFixed(2).replace('.', ',');
-    if (score <= 0.1) return { display, rating: 'good', label: 'Bom' };
-    if (score <= 0.25) return { display, rating: 'warn', label: 'Atenção' };
-    return { display, rating: 'poor', label: 'Instável' };
-  }
-  const display = `${Math.round(rawValue)}ms`;
-  if (rawValue <= 800) return { display, rating: 'good', label: 'Bom' };
-  if (rawValue <= 1800) return { display, rating: 'warn', label: 'Atenção' };
-  return { display, rating: 'poor', label: 'Lento' };
+  params.set('buttonId', filters.buttonId || 'all');
+  return params.toString();
 }
 
-export function formatDeviceLabel(device: string): string {
-  if (device === 'mobile') return 'Celular';
-  if (device === 'tablet') return 'Tablet';
-  if (device === 'desktop') return 'Computador';
-  return device || 'Outros';
+export function mergeLinkCatalogWithRanking(ranking: PainelLinkMetric[]): PainelLinkMetric[] {
+  const byId = new Map<string, PainelLinkMetric>();
+  for (const row of ranking) byId.set(row.buttonId, row);
+  const merged: PainelLinkMetric[] = ranking.map((row) => ({ ...row }));
+  for (const item of TRACKABLE_LINK_CATALOG) {
+    if (!byId.has(item.buttonId)) {
+      merged.push({
+        buttonId: item.buttonId,
+        label: item.label,
+        category: item.category,
+        isWhatsapp: item.isWhatsapp,
+        clicks: 0,
+        sharePercent: 0,
+        avgTimeSec: 0
+      });
+    }
+  }
+  return merged.sort((a, b) => b.clicks - a.clicks || a.label.localeCompare(b.label, 'pt-BR'));
 }
 
-export function formatCategoryLabel(category: string): string {
-  const map: Record<string, string> = {
-    agendamento: 'Agendamento',
-    localizacao: 'Localização',
-    prova_social: 'Avaliações',
-    conteudo: 'Conteúdo',
-    especialidade: 'Especialidade',
-    outros: 'Outros'
-  };
-  return map[category] || 'Outros';
+export function mergeFaqCatalogWithRanking(
+  ranking: Array<{ faqId: string; question: string; clicks: number }>
+): PainelFaqMetric[] {
+  const total = ranking.reduce((acc, item) => acc + item.clicks, 0);
+  const byQuestion = new Map<string, { faqId: string; question: string; clicks: number }>();
+  for (const row of ranking) byQuestion.set(row.question, row);
+  const list: PainelFaqMetric[] = ranking.map((row) => ({
+    ...row,
+    sharePercent: total > 0 ? Math.round((row.clicks / total) * 1000) / 10 : 0
+  }));
+  for (const item of FAQ_CATALOG) {
+    if (!byQuestion.has(item.question)) {
+      list.push({ faqId: item.faqId, question: item.question, clicks: 0, sharePercent: 0 });
+    }
+  }
+  return list.sort((a, b) => b.clicks - a.clicks || a.faqId.localeCompare(b.faqId));
+}
+
+export function computeScrollFunnelSteps(funnel: PainelScrollFunnel): PainelScrollStep[] {
+  const base = Math.max(funnel.totalSessions, funnel.s25, 0);
+  const pct = (count: number) => (base > 0 ? Math.round((count / base) * 1000) / 10 : 0);
+  return [
+    { depth: 25, label: 'Rolaram até 25%', sessions: funnel.s25, percent: pct(funnel.s25) },
+    { depth: 50, label: 'Rolaram até 50%', sessions: funnel.s50, percent: pct(funnel.s50) },
+    { depth: 75, label: 'Rolaram até 75%', sessions: funnel.s75, percent: pct(funnel.s75) },
+    { depth: 100, label: 'Chegaram a 100%', sessions: funnel.s100, percent: pct(funnel.s100) }
+  ];
 }

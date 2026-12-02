@@ -12,6 +12,7 @@ function createSqliteD1Adapter() {
   const sqlite = new DatabaseSync(':memory:');
   sqlite.exec(fs.readFileSync(path.resolve('migrations/0001_analytics.sql'), 'utf8'));
   sqlite.exec(fs.readFileSync(path.resolve('migrations/0002_security_hardening.sql'), 'utf8'));
+  sqlite.exec(fs.readFileSync(path.resolve('migrations/0003_rich_telemetry.sql'), 'utf8'));
 
   return {
     prepare(sql: string) {
@@ -187,11 +188,36 @@ describe('API do Painel de Performance e Telemetria (D1 real + segurança V2)', 
           referrer: 'https://l.instagram.com/?u=test',
           utmSource: 'instagram',
           durationSeconds: 18,
-          scrollDepth: 75
+          scrollDepth: 100,
+          scroll25: true,
+          scroll50: true,
+          scroll75: true,
+          scroll100: true
         })
       })
     });
     expect(pvRes.status).toBe(202);
+
+    const faqRes = await collectPost({
+      env,
+      request: new Request('https://newricardodornas.pages.dev/api/analytics/collect', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1'
+        },
+        body: JSON.stringify({
+          type: 'faq',
+          sessionId: 'sess_12345678',
+          visitorId: 'vis_12345678',
+          path: '/linkbio',
+          utmSource: 'instagram',
+          faqId: 'faq-1',
+          faqQuestion: 'Como agendar consulta com o Dr. Ricardo Dornas em Belo Horizonte?'
+        })
+      })
+    });
+    expect(faqRes.status).toBe(202);
 
     await collectPost({
       env,
@@ -210,6 +236,7 @@ describe('API do Painel de Performance e Telemetria (D1 real + segurança V2)', 
           buttonId: 'agendar-bh-whatsapp',
           buttonLabel: ' =CMD|Agendar BH',
           category: 'agendamento',
+          isWhatsapp: true,
           targetUrl: 'https://wa.me/5531983298550',
           timeToClickSeconds: 7
         })
@@ -224,10 +251,20 @@ describe('API do Painel de Performance e Telemetria (D1 real + segurança V2)', 
       )
     });
     expect(metricsRes.status).toBe(200);
-    const data = (await metricsRes.json()) as { kpis: { pageviews: number; clicks: number; ctrPercent: number } };
+    const data = (await metricsRes.json()) as {
+      kpis: { pageviews: number; clicks: number; whatsappClicks: number; faqClicks: number; ctrPercent: number };
+      scrollFunnel: { s25: number; s50: number; s75: number; s100: number };
+      faqRanking: Array<{ faqId: string; clicks: number }>;
+      origins: Array<{ origin: string; pageviews: number }>;
+    };
     expect(data.kpis.pageviews).toBe(1);
     expect(data.kpis.clicks).toBe(1);
+    expect(data.kpis.whatsappClicks).toBe(1);
+    expect(data.kpis.faqClicks).toBe(1);
     expect(data.kpis.ctrPercent).toBe(100);
+    expect(data.scrollFunnel.s100).toBe(1);
+    expect(data.faqRanking[0]).toMatchObject({ faqId: 'faq-1', clicks: 1 });
+    expect(data.origins[0]).toMatchObject({ origin: 'instagram', pageviews: 1 });
 
     const csvRes = await exportGet({
       env,

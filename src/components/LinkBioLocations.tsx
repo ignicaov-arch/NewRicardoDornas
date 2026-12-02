@@ -57,6 +57,9 @@ export function LinkBioLocations() {
           type="button"
           className="rd-copy-btn"
           data-copy-address={bhAddress}
+          data-track-id="copiar-endereco-bh"
+          data-track-label="Copiar Endereço BH"
+          data-track-category="localizacao"
           aria-label="Copiar endereço do consultório em Belo Horizonte"
         >
           <svg
@@ -83,6 +86,9 @@ export function LinkBioLocations() {
           type="button"
           className="rd-copy-btn"
           data-copy-address={curveloAddress}
+          data-track-id="copiar-endereco-curvelo"
+          data-track-label="Copiar Endereço Curvelo"
+          data-track-category="localizacao"
           aria-label="Copiar endereço do consultório em Curvelo"
         >
           <svg
