@@ -1,0 +1,5 @@
+Contact: mailto:drricardodornas@gmail.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: pt-BR, en
+Canonical: https://newricardodornas.pages.dev/.well-known/security.txt
+Policy: https://newricardodornas.pages.dev/politica-de-privacidade

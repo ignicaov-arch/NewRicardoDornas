@@ -1,0 +1,53 @@
+---
+import '../styles/tokens.css';
+import '../styles/linkbio.css';
+import '../styles/painel.css';
+import PainelApp from '../components/painel/PainelApp';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Painel de Performance · LinkBio Dr. Ricardo Dornas</title>
+  <meta
+    name="description"
+    content="Painel privado de performance, métricas de cliques e velocidade do LinkBio oficial do Dr. Ricardo Dornas."
+  />
+  <link rel="canonical" href="https://newricardodornas.pages.dev/painel" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Painel de Performance · LinkBio Dr. Ricardo Dornas" />
+  <meta property="og:image" content="https://newricardodornas.pages.dev/img/og-ricardo-dornas-1200x630.webp" />
+  <meta name="theme-color" content="#154A63" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script is:inline type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebPage","name":"Painel de Performance LinkBio"}
+  </script>
+</head>
+<body>
+  <header class="sr-only">
+    <nav aria-label="Navegação auxiliar do painel">
+      <a href="/linkbio">LinkBio Oficial</a>
+    </nav>
+  </header>
+  <main id="conteudo-painel">
+    <h1 class="sr-only">Painel de Performance do LinkBio · Dr. Ricardo Dornas</h1>
+    <p class="sr-only">
+      Área restrita para análise de visitas, cliques por canal, origens de tráfego, dispositivos e
+      indicadores Core Web Vitals do LinkBio oficial do Dr. Ricardo Dornas, protegida por token de
+      acesso salvo localmente em sessão segura.
+    </p>
+    <PainelApp client:load />
+  </main>
+  <footer class="sr-only">
+    <p>Painel interno de métricas · <a href="/politica-de-privacidade">Privacidade</a></p>
+  </footer>
+</body>
+</html>

@@ -37,8 +37,11 @@ export function CookieConsent() {
         <button type="button" id="rd-lgpd-essential" className="rd-cookie-btn">
           Somente essenciais
         </button>
-        <button type="button" id="rd-lgpd-accept" className="rd-cookie-btn rd-cookie-btn--primary">
+        <button type="button" id="rd-lgpd-accept" className="rd-cookie-btn">
           Salvar preferências
+        </button>
+        <button type="button" id="rd-lgpd-accept-all" className="rd-cookie-btn rd-cookie-btn--primary">
+          Aceitar todos
         </button>
       </div>
     </aside>

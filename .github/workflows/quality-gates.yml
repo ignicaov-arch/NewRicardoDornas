@@ -38,12 +38,13 @@ jobs:
           NODE_ENV: test
         run: npm test
 
-      - name: Gate 4 - Segredos Não Rastreados
+      - name: Gate 4 - Segredos Não Rastreados e Auditoria CVE
         run: |
           if git ls-files --error-unmatch .env .env.local .env.production .dev.vars 2>/dev/null; then
             echo "ERRO FATAL: Arquivo sensivel rastreado no Git!"
             exit 1
           fi
+          npm audit --omit=dev --audit-level=high
 
       - name: Gate 6 - Build de Produção
         run: npm run build

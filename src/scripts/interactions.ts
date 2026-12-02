@@ -37,6 +37,7 @@ function initLgpdConsentPanel(): void {
   const bar = document.getElementById('rd-lgpd-bar');
   const openBtn = document.getElementById('rd-open-lgpd');
   const acceptAllBtn = document.getElementById('rd-lgpd-accept');
+  const acceptEveryBtn = document.getElementById('rd-lgpd-accept-all');
   const essentialOnlyBtn = document.getElementById('rd-lgpd-essential');
   const prefCheck = document.getElementById('rd-lgpd-pref') as HTMLInputElement | null;
   const analyticsCheck = document.getElementById('rd-lgpd-analytics') as HTMLInputElement | null;
@@ -53,6 +54,9 @@ function initLgpdConsentPanel(): void {
   const saveAndClose = (prefs: boolean, analytics: boolean) => {
     localStorage.setItem(CONSENT_STORAGE_KEY, serializeConsentState(prefs, analytics));
     bar.hidden = true;
+    window.dispatchEvent(
+      new CustomEvent('rd:lgpd-consent', { detail: { preferences: prefs, analytics } })
+    );
   };
 
   openBtn?.addEventListener('click', () => {
@@ -63,6 +67,12 @@ function initLgpdConsentPanel(): void {
     const prefs = prefCheck ? prefCheck.checked : true;
     const analytics = analyticsCheck ? analyticsCheck.checked : true;
     saveAndClose(prefs, analytics);
+  });
+
+  acceptEveryBtn?.addEventListener('click', () => {
+    if (prefCheck) prefCheck.checked = true;
+    if (analyticsCheck) analyticsCheck.checked = true;
+    saveAndClose(true, true);
   });
 
   essentialOnlyBtn?.addEventListener('click', () => {

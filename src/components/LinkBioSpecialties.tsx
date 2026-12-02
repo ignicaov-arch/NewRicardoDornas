@@ -16,6 +16,9 @@ export function LinkBioSpecialties() {
             rel="noopener noreferrer"
             className="rd-specialty-card rd-reveal text-current"
             style={{ color: '#1a283c' }}
+            data-track-id={`especialidade-${item.id}`}
+            data-track-label={`Especialidade: ${item.title}`}
+            data-track-category="especialidade"
           >
             <div className="rd-specialty-card__media">
               <img

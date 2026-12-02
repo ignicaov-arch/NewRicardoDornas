@@ -22,13 +22,15 @@ export function WhatsAppFloat() {
         justifyContent: 'center'
       }}
     >
-      <span className="rd-wpp-pulse animate-ping" aria-hidden="true" />
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Agendar consulta pelo WhatsApp do consultório"
         className="rd-wpp-btn text-white"
+        data-track-id="whatsapp-float"
+        data-track-label="WhatsApp Flutuante"
+        data-track-category="agendamento"
         style={{
           position: 'relative',
           display: 'flex',

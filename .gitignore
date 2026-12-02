@@ -8,6 +8,10 @@ coverage/
 .env
 .env.*
 .dev.vars
+docs/security-audit/
+*.pem
+*.key
+*.dump
 *.log
 .DS_Store
 Thumbs.db

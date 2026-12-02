@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /painel
 
 # Acolhimento Explícito de Rastreadores de IA (GEO 2026)
 User-agent: GPTBot
@@ -12,6 +13,9 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot

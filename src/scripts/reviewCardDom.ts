@@ -48,6 +48,15 @@ export function bindAvatarFallbacks(root: ParentNode): void {
   });
 }
 
+function isTrustedGoogleAvatarUrl(rawUrl: string): boolean {
+  try {
+    const u = new URL(rawUrl);
+    return u.protocol === 'https:' && u.hostname === 'lh3.googleusercontent.com';
+  } catch {
+    return false;
+  }
+}
+
 export function buildReviewCard(rev: GoogleReviewItem, index: number, isClone: boolean): HTMLElement {
   const card = createDomNode('article', 'review-card review-card--compact');
   card.setAttribute('role', 'button');
@@ -67,7 +76,7 @@ export function buildReviewCard(rev: GoogleReviewItem, index: number, isClone: b
 
   const top = createDomNode('div', 'gmaps-card-top');
   const wrap = createDomNode('div', 'gmaps-author-wrap');
-  if (rev.authorPhoto && rev.authorPhoto.includes('lh3.googleusercontent.com')) {
+  if (rev.authorPhoto && isTrustedGoogleAvatarUrl(rev.authorPhoto)) {
     const img = createDomNode('img', 'gmaps-avatar');
     img.src = rev.authorPhoto;
     img.alt = `Foto de ${rev.authorName}`;

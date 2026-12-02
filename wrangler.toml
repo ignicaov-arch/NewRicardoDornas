@@ -1,3 +1,8 @@
 name = "newricardodornas"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-03-01"
+
+[[d1_databases]]
+binding = "ANALYTICS_DB"
+database_name = "newricardodornas-analytics-db"
+database_id = "355a343d-5043-428f-947f-b7a8dfb42029"

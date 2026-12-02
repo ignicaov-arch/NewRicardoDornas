@@ -56,6 +56,13 @@ function ActionSvgIcon({ kind }: { kind: LinkCardIcon }) {
   );
 }
 
+function resolveCardCategory(icon: LinkCardIcon): string {
+  if (icon === 'whatsapp' || icon === 'calendar' || icon === 'clinic') return 'agendamento';
+  if (icon === 'maps') return 'localizacao';
+  if (icon === 'star') return 'prova_social';
+  return 'conteudo';
+}
+
 export function LinkBioCards() {
   return (
     <section aria-labelledby="canais-oficiais-titulo">
@@ -76,6 +83,9 @@ export function LinkBioCards() {
               rel={card.external ? 'noopener noreferrer' : undefined}
               className={cls}
               style={{ color: card.highlight ? '#ffffff' : '#1a283c' }}
+              data-track-id={card.id}
+              data-track-label={card.title}
+              data-track-category={resolveCardCategory(card.icon)}
             >
               <span className="rd-action-card__icon" aria-hidden="true">
                 <ActionSvgIcon kind={card.icon} />

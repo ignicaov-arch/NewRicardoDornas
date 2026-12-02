@@ -31,6 +31,9 @@ export function LinkBioTopbar() {
           rel="noopener noreferrer"
           style={{ color: '#263A58' }}
           aria-label={`Instagram ${BRAND.instagramHandle}`}
+          data-track-id="topbar-instagram"
+          data-track-label="Topbar Instagram"
+          data-track-category="conteudo"
         >
           <svg
             width="16"
@@ -56,6 +59,9 @@ export function LinkBioTopbar() {
           target="_blank"
           rel="noopener noreferrer"
           style={{ color: '#154A63' }}
+          data-track-id="topbar-site-oficial"
+          data-track-label="Topbar Site Oficial"
+          data-track-category="conteudo"
         >
           <span>Site Oficial</span>
           <svg

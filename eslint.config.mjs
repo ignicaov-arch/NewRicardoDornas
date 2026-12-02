@@ -30,6 +30,15 @@ export default tseslint.config(
         SVGElement: 'readonly',
         KeyboardEvent: 'readonly',
         TouchEvent: 'readonly',
+        CustomEvent: 'readonly',
+        PerformanceObserver: 'readonly',
+        PerformanceNavigationTiming: 'readonly',
+        Blob: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+        AbortController: 'readonly',
+        AbortSignal: 'readonly',
+        crypto: 'readonly',
         fetch: 'readonly'
       }
     },
