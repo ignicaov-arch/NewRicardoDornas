@@ -54,7 +54,7 @@ export const LINKBIO_ACTIONS: LinkBioActionCard[] = [
   {
     id: 'agendar-online-doctoralia',
     title: 'Agendar On-line e Telemedicina',
-    subtitle: 'Horários em tempo real na Doctoralia para consulta presencial ou teleconsulta',
+    subtitle: 'Consulte disponibilidade na Doctoralia para consulta presencial ou teleconsulta',
     badge: 'Agenda aberta',
     href: BRAND.doctoraliaBookingUrl,
     icon: 'calendar',
@@ -82,7 +82,7 @@ export const LINKBIO_ACTIONS: LinkBioActionCard[] = [
   {
     id: 'avaliacoes-google',
     title: 'Avaliações 5,0 no Google e Doctoralia',
-    subtitle: 'Confira os 19 depoimentos verificados de pacientes atendidos em BH',
+    subtitle: 'Confira os 19 depoimentos no Google e 255 avaliações 5,0 na Doctoralia',
     href: BRAND.googleReviewsUrl,
     icon: 'star',
     external: true
@@ -149,9 +149,9 @@ export const LINKBIO_FAQS: FaqItem[] = [
       'O agendamento para Belo Horizonte pode ser feito diretamente pelo WhatsApp (31) 98329-8550 ou pela agenda on-line da Doctoralia. O consultório fica na Av. dos Andradas, 3323, sala 504, bairro Santa Tereza.'
   },
   {
-    question: 'Quais são os horários de atendimento presencial em Belo Horizonte?',
+    question: 'Como consultar a disponibilidade de atendimento presencial em Belo Horizonte?',
     answer:
-      'Os atendimentos presenciais em Belo Horizonte ocorrem às terças-feiras das 08h às 12h e às quartas-feiras das 14h às 18h, com marcação prévia pela secretaria.'
+      'A disponibilidade de atendimento presencial em Belo Horizonte deve ser consultada diretamente com a secretaria via WhatsApp (31) 98329-8550 ou pela agenda on-line da Doctoralia.'
   },
   {
     question: 'O Dr. Ricardo Dornas realiza teleconsulta on-line?',

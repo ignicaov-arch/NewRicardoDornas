@@ -5,6 +5,7 @@ import '../styles/testimonials.css';
 import { BRAND, CANONICAL_LINKBIO_URL, SITE_BASE_URL } from '../data/brand';
 import { buildLinkBioSchemaGraph } from '../domain/seoSchema';
 import CookieConsent from '../components/CookieConsent';
+import DoctoraliaProof from '../components/DoctoraliaProof';
 import GoogleReviews from '../components/GoogleReviews';
 import LinkBioCards from '../components/LinkBioCards';
 import LinkBioCredentials from '../components/LinkBioCredentials';
@@ -86,6 +87,7 @@ const speculationJson = JSON.stringify({
       <div class="rd-main-col">
         <LinkBioCards />
         <GoogleReviews />
+        <DoctoraliaProof />
         <LinkBioSpecialties />
         <LinkBioCredentials />
         <LinkBioLocations />

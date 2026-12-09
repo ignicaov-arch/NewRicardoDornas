@@ -46,7 +46,7 @@ export const VERIFIED_GOOGLE_REVIEWS: GoogleReviewItem[] = [
     guideBadge: '6 avaliações · Google Maps',
     rating: 5,
     text: 'Experiência MARAVILHOSA! Melhor do que imagina! Nos ouve com atenção, paciência e empatia. Consegue entender com precisão o que estamos passando...Além de ser muito gentil,educado e competência!Com certeza voltarei aqui pra falar do meu problema resolvido...Eu creio!',
-    relativeTime: 'há 3 meses',
+    relativeTime: 'há 4 meses',
     publishTime: '2026-08-27T12:00:00.000Z'
   },
   {
@@ -82,7 +82,7 @@ export const VERIFIED_GOOGLE_REVIEWS: GoogleReviewItem[] = [
     guideBadge: '2 avaliações · Google Maps',
     rating: 5,
     text: 'O atendimento do Dr Ricardo foi excelente! A começar pela marcação da consulta com a Flávia que muito educada e atenciosa! Durante a consulta o Dr Ricardo foi muito atento às questões apresentadas e nos deu um diagnóstico com bastante clareza e muita muita segurança!',
-    relativeTime: 'há 9 meses',
+    relativeTime: 'há 10 meses',
     publishTime: '2026-02-27T12:00:00.000Z'
   }
 ];
@@ -96,7 +96,7 @@ export const GOOGLE_REVIEWS_DATA: GoogleReviewsPayload = {
   displayLimit: 20,
   rating: 5.0,
   userRatingCount: 19,
-  updatedAt: '2026-11-27T17:55:00.000Z',
+  updatedAt: '2026-12-09T12:55:00.000Z',
   reviews: VERIFIED_GOOGLE_REVIEWS,
   recentPool: VERIFIED_GOOGLE_REVIEWS
 };

@@ -9,7 +9,7 @@ export const BRAND = {
   rqe: 'RQE 50399',
   bioHeadline: 'Neurologia Clínica, Enxaqueca, Parkinson e Memória',
   bioSummary:
-    'Neurologista em Belo Horizonte, Curvelo e Telemedicina. Atendimento ético e baseado em evidências para enxaqueca, distúrbios do movimento, cognição e sono.',
+    'Neurologista em Belo Horizonte, Curvelo e Telemedicina. Atendimento ético e baseado em evidências para enxaqueca, distúrbios do movimento, cognição e memória.',
   email: 'drricardodornas@gmail.com',
   whatsappBhDigits: '5531983298550',
   whatsappBhDisplay: '(31) 98329-8550',
@@ -31,9 +31,14 @@ export const BRAND = {
     display: '5,0',
     count: 19
   },
+  doctoraliaRating: {
+    value: '5.0',
+    display: '5,0',
+    count: 255
+  },
   instagramFollowers: '3,6 mil',
-  updatedIso: '2026-11-26',
-  updatedDisplay: '26 de novembro de 2026',
+  updatedIso: '2026-12-09',
+  updatedDisplay: '9 de dezembro de 2026',
   addresses: {
     bh: {
       label: 'Belo Horizonte - MG',
@@ -42,7 +47,7 @@ export const BRAND = {
       neighborhood: 'Santa Tereza',
       cityStateCep: 'Belo Horizonte - MG · CEP 31010-560',
       reference: 'Esquina com Av. do Contorno',
-      hours: 'Terça 08h às 12h · Quarta 14h às 18h',
+      hours: 'Consultar disponibilidade com a secretaria',
       geo: { lat: -19.9204869, lng: -43.9239272 }
     },
     curvelo: {
@@ -52,7 +57,7 @@ export const BRAND = {
       neighborhood: 'Centro',
       cityStateCep: 'Curvelo - MG',
       reference: 'Atendimento particular e convênio Unimed (somente Curvelo)',
-      hours: 'Consulte agenda disponível via WhatsApp'
+      hours: 'Consultar disponibilidade com a secretaria'
     }
   }
 } as const;

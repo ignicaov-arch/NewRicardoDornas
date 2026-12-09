@@ -23,6 +23,7 @@ export const TRACKABLE_LINK_CATALOG: CatalogLinkItem[] = [
   { buttonId: 'copiar-endereco-bh', label: 'Copiar Endereço BH', category: 'localizacao', isWhatsapp: false },
   { buttonId: 'copiar-endereco-curvelo', label: 'Copiar Endereço Curvelo', category: 'localizacao', isWhatsapp: false },
   { buttonId: 'avaliacoes-google', label: 'Avaliações 5,0 no Google e Doctoralia', category: 'prova_social', isWhatsapp: false },
+  { buttonId: 'doctoralia-pontos-fortes', label: 'Ver Perfil na Doctoralia (255 Avaliações)', category: 'prova_social', isWhatsapp: false },
   { buttonId: 'ver-avaliacoes-google', label: 'Ver Avaliações no Google', category: 'prova_social', isWhatsapp: false },
   { buttonId: 'ler-depoimento-google', label: 'Depoimento de Paciente (Carrossel)', category: 'prova_social', isWhatsapp: false },
   { buttonId: 'instagram-oficial', label: 'Conteúdos no Instagram (@drricardodornas)', category: 'conteudo', isWhatsapp: false },

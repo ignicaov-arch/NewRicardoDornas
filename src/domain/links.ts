@@ -34,29 +34,14 @@ export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
 }
 
 /**
- * Calcula indicador factual da agenda presencial de Belo Horizonte (fuso America/Sao_Paulo).
+ * Retorna orientacao padrao de agendamento com consulta de disponibilidade junto a secretaria.
  */
-export function getBhScheduleStatus(now: Date = new Date()): {
+export function getBhScheduleStatus(_now?: Date): {
   isOpenNow: boolean;
   label: string;
 } {
-  const brtString = now.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' });
-  const local = new Date(brtString);
-  const day = local.getDay();
-  const minutes = local.getHours() * 60 + local.getMinutes();
-
-  const isTuesdayOpen = day === 2 && minutes >= 8 * 60 && minutes < 12 * 60;
-  const isWednesdayOpen = day === 3 && minutes >= 14 * 60 && minutes < 18 * 60;
-
-  if (isTuesdayOpen || isWednesdayOpen) {
-    return {
-      isOpenNow: true,
-      label: 'Consultório BH em atendimento agora · Ter 08h-12h · Qua 14h-18h'
-    };
-  }
-
   return {
-    isOpenNow: false,
-    label: 'Agendamento aberto via WhatsApp · BH Ter 08h-12h e Qua 14h-18h'
+    isOpenNow: true,
+    label: 'Consultar disponibilidade com a secretaria'
   };
 }

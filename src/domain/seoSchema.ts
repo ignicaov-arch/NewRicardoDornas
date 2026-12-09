@@ -41,20 +41,6 @@ export function buildLinkBioSchemaGraph(pageKind: PageKind): string {
         latitude: BRAND.addresses.bh.geo.lat,
         longitude: BRAND.addresses.bh.geo.lng
       },
-      openingHoursSpecification: [
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: 'Tuesday',
-          opens: '08:00',
-          closes: '12:00'
-        },
-        {
-          '@type': 'OpeningHoursSpecification',
-          dayOfWeek: 'Wednesday',
-          opens: '14:00',
-          closes: '18:00'
-        }
-      ],
       aggregateRating: {
         '@type': 'AggregateRating',
         ratingValue: BRAND.rating.value,

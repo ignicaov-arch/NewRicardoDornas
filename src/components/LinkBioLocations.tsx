@@ -7,7 +7,7 @@ export function LinkBioLocations() {
   return (
     <section className="rd-panel rd-reveal" aria-labelledby="unidades-titulo">
       <h2 className="rd-section-heading" id="unidades-titulo">
-        Unidades, Horários e Atendimento
+        Unidades e Atendimento
       </h2>
       <div className="rd-table-wrap">
         <table className="rd-table">
@@ -15,7 +15,7 @@ export function LinkBioLocations() {
             <tr>
               <th scope="col">Modalidade / Unidade</th>
               <th scope="col">Endereço</th>
-              <th scope="col">Horários e Cobertura</th>
+              <th scope="col">Disponibilidade e Cobertura</th>
             </tr>
           </thead>
           <tbody>
@@ -39,14 +39,17 @@ export function LinkBioLocations() {
                 {BRAND.addresses.curvelo.street} · {BRAND.addresses.curvelo.neighborhood} (
                 {BRAND.addresses.curvelo.building})
               </td>
-              <td>Particular e convênio Unimed (exclusivo na unidade Curvelo)</td>
+              <td>
+                {BRAND.addresses.curvelo.hours} · Particular e convênio Unimed (exclusivo na unidade
+                Curvelo)
+              </td>
             </tr>
             <tr>
               <td>
                 <strong>Telemedicina</strong>
               </td>
               <td>Consulta por vídeo para todo o Brasil</td>
-              <td>Agendamento on-line via Doctoralia ou WhatsApp</td>
+              <td>Consultar disponibilidade com a secretaria ou agenda on-line na Doctoralia</td>
             </tr>
           </tbody>
         </table>
@@ -111,11 +114,6 @@ export function LinkBioLocations() {
           </span>
         </button>
       </div>
-
-      <p style={{ margin: '0.85rem 0 0', fontSize: '0.78rem', color: 'var(--rd-ink-muted)' }}>
-        Informações atualizadas em{' '}
-        <time dateTime={BRAND.updatedIso}>{BRAND.updatedDisplay}</time>.
-      </p>
     </section>
   );
 }

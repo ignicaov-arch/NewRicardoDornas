@@ -31,7 +31,7 @@ export default function PainelLinkRanking({ links, selectedButtonId, onSelectBut
         <div>
           <h2 className="pn-card-title">Cliques em Cada Botão e Link</h2>
           <p className="pn-card-sub">
-            Todos os 20 botões e links do LinkBio · toque em qualquer um para filtrar o painel
+            {`Todos os ${fullCatalog.length} botões e links do LinkBio · toque em qualquer um para filtrar o painel`}
           </p>
         </div>
 

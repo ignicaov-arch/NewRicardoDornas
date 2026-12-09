@@ -34,28 +34,30 @@ describe('Sanitização de URLs e WhatsApp oficial', () => {
     expect(serializedData).not.toContain('5514991556999');
   });
 
-  it('calcula corretamente o status de atendimento em BH (terça 08-12 e quarta 14-18)', () => {
-    const tueMorning = new Date('2026-11-24T13:00:00Z'); // 10:00 BRT terça
-    const wedAfternoon = new Date('2026-11-25T18:00:00Z'); // 15:00 BRT quarta
-    const thuMorning = new Date('2026-11-26T13:00:00Z'); // 10:00 BRT quinta
-    expect(getBhScheduleStatus(tueMorning).isOpenNow).toBe(true);
-    expect(getBhScheduleStatus(wedAfternoon).isOpenNow).toBe(true);
-    expect(getBhScheduleStatus(thuMorning).isOpenNow).toBe(false);
-    expect(typeof getBhScheduleStatus().label).toBe('string');
+  it('orienta consulta de disponibilidade com a secretaria sem expor horários fixos', () => {
+    const status = getBhScheduleStatus(new Date('2026-12-09T13:00:00Z'));
+    expect(status.isOpenNow).toBe(true);
+    expect(status.label).toBe('Consultar disponibilidade com a secretaria');
+    expect(BRAND.addresses.bh.hours).toBe('Consultar disponibilidade com a secretaria');
+    expect(BRAND.addresses.curvelo.hours).toBe('Consultar disponibilidade com a secretaria');
+    expect(BRAND.bioSummary.toLowerCase()).not.toContain('sono');
   });
 });
 
 describe('Dados oficiais, E-E-A-T e Schema.org @graph', () => {
-  it('mantém CRM, RQE, nota Google 5,0 e copy sem travessões de IA', () => {
+  it('mantém CRM, RQE, nota Google 5,0, Doctoralia 255 e copy sem travessões de IA', () => {
     expect(BRAND.crm).toBe('CRM-MG 75540');
     expect(BRAND.rqe).toBe('RQE 50399');
     expect(BRAND.rating.count).toBe(19);
+    expect(BRAND.doctoraliaRating.count).toBe(255);
     expect(CREDENTIALS_LIST.length).toBeGreaterThanOrEqual(4);
     expect(GOOGLE_REVIEWS_DATA.reviews.length).toBeGreaterThanOrEqual(5);
 
     const allCopy = JSON.stringify({ BRAND, LINKBIO_ACTIONS, LINKBIO_FAQS, GOOGLE_REVIEWS_DATA });
     expect(allCopy).not.toContain(' — ');
     expect(allCopy).not.toContain(' – ');
+    expect(allCopy.toLowerCase()).not.toContain('distúrbios do sono');
+    expect(allCopy.toLowerCase()).not.toContain('terça 08h');
   });
 
   it('gera JSON-LD @graph válido para linkbio, privacy e not-found', () => {
