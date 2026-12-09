@@ -1,0 +1,168 @@
+{
+  "verified": true,
+  "rating": 5,
+  "totalReviews": 255,
+  "profileUrl": "https://www.doctoralia.com.br/perfil/ricardo-dornas#profile-reviews",
+  "reviews": [
+    {
+      "reviewId": "doc-01",
+      "authorName": "Ana Luísa Nascimento.",
+      "dateLabel": "24 nov 2026",
+      "verifiedTag": "Consulta verificada · Curvelo",
+      "rating": 5,
+      "text": "Excelente profissional. Atento, cuidadoso e criterioso."
+    },
+    {
+      "reviewId": "doc-02",
+      "authorName": "Rose Ane",
+      "dateLabel": "18 nov 2026",
+      "verifiedTag": "Consulta verificada · BH",
+      "rating": 5,
+      "text": "O dr Ricardo é um excelente profissional. Pontual, atencioso, muito esclarecedor. Recomendo"
+    },
+    {
+      "reviewId": "doc-03",
+      "authorName": "Mirhel",
+      "dateLabel": "17 nov 2026",
+      "verifiedTag": "Consulta verificada · BH",
+      "rating": 5,
+      "text": "Ótima. Foi a primeira consulta. O Local é ótimo e o Dr. é muito bom."
+    },
+    {
+      "reviewId": "doc-04",
+      "authorName": "Paula Olegário",
+      "dateLabel": "16 nov 2026",
+      "verifiedTag": "Consulta verificada · Curvelo",
+      "rating": 5,
+      "text": "Ótimo!! Consulta completa, ela explica tudo, retira as dúvidas."
+    },
+    {
+      "reviewId": "doc-05",
+      "authorName": "Claudia E",
+      "dateLabel": "06 out 2026",
+      "verifiedTag": "Consulta verificada · BH",
+      "rating": 5,
+      "text": "Levemos minha mãe, que está com principio de demencia. Dr. Ricardo foi muito atencioso e gentil. Consulta foi longa e detalhada. Recomendo muito!"
+    },
+    {
+      "reviewId": "doc-06",
+      "authorName": "Jamila Teles",
+      "dateLabel": "23 set 2026",
+      "verifiedTag": "Consulta verificada · BH",
+      "rating": 5,
+      "text": "Gostei muito do atendimento, super atencioso. Ficamos satisfeitos"
+    },
+    {
+      "reviewId": "doc-07",
+      "authorName": "Natália",
+      "dateLabel": "12 ago 2026",
+      "verifiedTag": "Consulta verificada · BH",
+      "rating": 5,
+      "text": "Doutor muito atencioso , explica muito bem sobre os procedimentos , a consulta foi perfeita"
+    },
+    {
+      "reviewId": "doc-08",
+      "authorName": "Renata",
+      "dateLabel": "06 ago 2026",
+      "verifiedTag": "Consulta verificada · BH",
+      "rating": 5,
+      "text": "Muito atencioso. Sem pressa. Atende com cuidado. Faz uma entrevista mesmo pra conhecer o paciente, o histórico, pra agir com a melhor conduta e conduzir pra um tratamento e acompanhamento adequado de acordo com o quadro clínico do paciente. Muito bom! Gostei."
+    },
+    {
+      "reviewId": "doc-09",
+      "authorName": "Andréa Maria Fernandes",
+      "dateLabel": "05 ago 2026",
+      "verifiedTag": "Teleconsulta verificada",
+      "rating": 5,
+      "text": "MARAVILHOSA!Muito atencioso,gentil,explica tudo com atenção e detalhes...Nos ouve com atenção e carinho. Tipo de médico que tem amor pela profissão e que todo paciente fragilizado com problema antigo tentando resolver,precisa!Melhor escolha que Deus me mostrou!Tenho fé e em sua competência que meu tratamento dará certo!"
+    },
+    {
+      "reviewId": "doc-10",
+      "authorName": "G.N.L",
+      "dateLabel": "14 jul 2026",
+      "verifiedTag": "Consulta verificada · Curvelo",
+      "rating": 5,
+      "text": "Ótimo médico, muito atencioso. Sempre procura prescrever medicamentos em doses baixas para avaliar se será necessário aumentá-las e verificar se o tratamento resolveu o problema."
+    },
+    {
+      "reviewId": "doc-11",
+      "authorName": "M.A",
+      "dateLabel": "22 jun 2026",
+      "verifiedTag": "Consulta verificada · Curvelo",
+      "rating": 5,
+      "text": "Médico atencioso e o explica muito bem as coisas, ambiente agradável"
+    },
+    {
+      "reviewId": "doc-12",
+      "authorName": "Haroldo Ferreira",
+      "dateLabel": "17 jun 2026",
+      "verifiedTag": "Opinião verificada · BH",
+      "rating": 5,
+      "text": "Meu pai foi diagnosticado com início de Alzheimer e na primeira consulta eu estava muito perdida e preocupada, o Doutor conversou bastante com meu pai e fez alguns exames pra diagnosticar o Alzheimer e foi o que o exame já indicava. Meu pai já está em tratamento com o doutor há quase 1 ano. Antes do acompanhamento meu pai não consegui vestir um short sozinho, tinha muita confusão mental, estava dando muito trabalho. Quando começou a medicação, foi difícil no primeiro mês mas ele tá bem melhor, hoje já tem um pouco mais de autonomia, são poucos os momentos de confusão mental, acontece quando ele precisa de tomar outros medicamentos. Estou muito satisfeita com o atendimento do Doutor, sempre que tenho dúvidas ele responde prontamente. Ele é calmo e atencioso com meu pai, explica as coisas que meu pai não entende mesmo sabendo que uma parte ele vai esquecer, só tenho a agradecer."
+    },
+    {
+      "reviewId": "doc-13",
+      "authorName": "Pricila R",
+      "dateLabel": "10 jun 2026",
+      "verifiedTag": "Consulta verificada · BH",
+      "rating": 5,
+      "text": "Excelente profissional, atendimento humanizado e avaliação médica detalhada."
+    },
+    {
+      "reviewId": "doc-14",
+      "authorName": "Leonor Lanna",
+      "dateLabel": "14 mai 2026",
+      "verifiedTag": "Consulta verificada · BH",
+      "rating": 5,
+      "text": "Muito bom e eficiente. Foi atencioso, explicou detalhadamente o caso e sem pressa na consulta."
+    },
+    {
+      "reviewId": "doc-15",
+      "authorName": "Rose Muniz",
+      "dateLabel": "14 mai 2026",
+      "verifiedTag": "Opinião verificada · BH",
+      "rating": 5,
+      "text": "Quero deixar registrado o meu mais sincero agradecimento ao Dr. Ricardo Dornas.\n\nViajamos mais de 3.000 km, saindo de São Luís, Maranhão, até Belo Horizonte, em busca de um tratamento eficaz para as fortes e intensas dores de cabeça da minha filha. Desde o primeiro atendimento no consultório, tivemos a certeza de que fizemos a escolha certa.\n\nEstamos apenas iniciando o tratamento, mas já percebemos algumas melhoras no quadro, o que renova ainda mais a nossa esperança e confiança no processo.\n\nPosso afirmar, com toda convicção, que foi uma das melhores decisões que nossa família tomou. O Dr. Ricardo Dornas é um médico excelente, com vasto conhecimento e muita experiência. Além da competência, transmite tranquilidade, segurança e confiança aos seus pacientes e, principalmente, às famílias que acompanham esse processo tão delicado.\n\nNossos parabéns a esse médico incrível. Toda a nossa família é imensamente grata pelo cuidado, acolhimento e dedicação."
+    },
+    {
+      "reviewId": "doc-16",
+      "authorName": "Elizete Pinheiro Batista",
+      "dateLabel": "11 mai 2026",
+      "verifiedTag": "Consulta verificada · Curvelo",
+      "rating": 5,
+      "text": "Gostei; ótimo\n\nProfissional e tem carisma com o paciente."
+    },
+    {
+      "reviewId": "doc-17",
+      "authorName": "Junior Louzada",
+      "dateLabel": "11 mai 2026",
+      "verifiedTag": "Consulta verificada · Curvelo",
+      "rating": 5,
+      "text": "Excelente profissional. Atendimento excelente. Muito bom."
+    },
+    {
+      "reviewId": "doc-18",
+      "authorName": "Wagner José Lopes",
+      "dateLabel": "30 abr 2026",
+      "verifiedTag": "Consulta verificada · BH",
+      "rating": 5,
+      "text": "Médico muito profissional e deixa o paciente a vontade, nota 10"
+    },
+    {
+      "reviewId": "doc-19",
+      "authorName": "Ana Cristina Diniz Moura",
+      "dateLabel": "28 abr 2026",
+      "verifiedTag": "Consulta verificada · Curvelo",
+      "rating": 5,
+      "text": "Excelente profissional!! Atencioso, sabe explicar bem os detalhes ao paciente."
+    },
+    {
+      "reviewId": "doc-20",
+      "authorName": "FCS",
+      "dateLabel": "27 abr 2026",
+      "verifiedTag": "Consulta verificada · Curvelo",
+      "rating": 5,
+      "text": "Excelente profissional, muito atencioso, domina o assunto, explica bem, passa muita segurança e confiança."
+    }
+  ]
+}

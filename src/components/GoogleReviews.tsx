@@ -48,6 +48,7 @@ function ReviewCard({ review, index, isClone = false }: { review: GoogleReviewIt
       className="review-card review-card--compact"
       tabIndex={isClone ? -1 : 0}
       role="button"
+      data-source="google"
       data-track-id="ler-depoimento-google"
       data-track-label="Depoimento de Paciente (Carrossel)"
       data-track-category="prova_social"
@@ -171,8 +172,11 @@ export function GoogleReviews() {
           <div className="review-lightbox-card">
             <div className="review-lightbox-header">
               <span className="review-lightbox-badge">
-                <GoogleMarkSvg size={16} />
-                <span>Avaliação Verificada · Google Maps</span>
+                <span id="reviewLightboxGoogleIcon"><GoogleMarkSvg size={16} /></span>
+                <span id="reviewLightboxDoctoraliaIcon" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00b39b" /><path d="M12 6.2v11.6M6.8 9.2l10.4 5.6M17.2 9.2L6.8 14.8" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" /></svg>
+                </span>
+                <span id="reviewLightboxBadgeText">Avaliação Verificada · Google Maps</span>
               </span>
               <FiveStarsRow size={15} />
             </div>

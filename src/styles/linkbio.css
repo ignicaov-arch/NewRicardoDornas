@@ -770,3 +770,9 @@
   font-weight: 700;
   white-space: nowrap;
 }
+
+.rd-doctoralia__reviews-head {
+  margin: 1.1rem 0 0.55rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--rd-border);
+}

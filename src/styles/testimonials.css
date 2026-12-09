@@ -70,6 +70,19 @@
   animation: rdScrollRTL 38s linear infinite;
 }
 
+.marquee-doctoralia .marquee-track {
+  animation-duration: 92s;
+}
+
+.review-card--doctoralia:hover {
+  border-color: rgba(0, 179, 155, 0.5);
+  box-shadow: 0 14px 28px -14px rgba(0, 140, 120, 0.24);
+}
+
+.review-lightbox-modal.is-doctoralia .review-lightbox-header .gmaps-stars svg {
+  fill: #00b39b;
+}
+
 @keyframes rdScrollRTL {
   0% {
     transform: translate3d(0, 0, 0);

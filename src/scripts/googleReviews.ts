@@ -14,6 +14,14 @@ function bindLightbox(root: ParentNode): void {
   };
 
   const openModal = (card: HTMLElement) => {
+    const isDoctoralia = card.dataset.source === 'doctoralia';
+    modal.classList.toggle('is-doctoralia', isDoctoralia);
+    const badgeText = document.getElementById('reviewLightboxBadgeText');
+    if (badgeText) badgeText.textContent = isDoctoralia ? 'Avaliação Verificada · Doctoralia' : 'Avaliação Verificada · Google Maps';
+    const gIcon = document.getElementById('reviewLightboxGoogleIcon');
+    const dIcon = document.getElementById('reviewLightboxDoctoraliaIcon');
+    if (gIcon) gIcon.hidden = isDoctoralia;
+    if (dIcon) dIcon.hidden = !isDoctoralia;
     const imgSrc = card.getAttribute('data-img');
     if (imgSrc && modalImg) {
       modalImg.src = imgSrc;
@@ -106,9 +114,9 @@ export function initReviewsInteraction(root: ParentNode = document): void {
 }
 
 export async function hydrateGoogleReviews(): Promise<void> {
+  initReviewsInteraction(document);
   const section = document.querySelector<HTMLElement>('[data-google-reviews]');
   if (!section) return;
-  initReviewsInteraction(section);
 
   let payload: GoogleReviewsPayload | null = null;
   for (const url of ['/api/google-reviews', '/data/google-reviews.json']) {
