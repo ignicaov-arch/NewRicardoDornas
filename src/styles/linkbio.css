@@ -516,6 +516,7 @@
   font-family: inherit;
   font-size: 0.84rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   overflow: hidden;
   transition: border-color 200ms ease, background-color 200ms ease, scale 140ms var(--rd-ease-spring);
@@ -524,6 +525,17 @@
 .rd-copy-btn:hover {
   border-color: var(--rd-border-strong);
   background: var(--rd-sand-soft);
+}
+
+.rd-copy-btn--online {
+  background: var(--rd-teal);
+  border-color: var(--rd-teal);
+  color: #ffffff;
+}
+
+.rd-copy-btn--online:hover {
+  background: var(--rd-navy);
+  border-color: var(--rd-navy);
 }
 
 .rd-copy-btn:active {
@@ -676,6 +688,22 @@
   background: var(--rd-teal);
   border-color: var(--rd-teal);
   color: #ffffff;
+}
+
+.rd-cookie-details {
+  margin-top: 0.55rem;
+  border-top: 1px solid var(--rd-border);
+  padding-top: 0.35rem;
+}
+
+.rd-cookie-summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--rd-teal);
+  cursor: pointer;
 }
 
 .rd-doctoralia__head {

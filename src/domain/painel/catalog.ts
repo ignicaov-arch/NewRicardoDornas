@@ -22,6 +22,7 @@ export const TRACKABLE_LINK_CATALOG: CatalogLinkItem[] = [
   { buttonId: 'rota-google-maps', label: 'Como Chegar ao Consultório (BH)', category: 'localizacao', isWhatsapp: false },
   { buttonId: 'copiar-endereco-bh', label: 'Copiar Endereço BH', category: 'localizacao', isWhatsapp: false },
   { buttonId: 'copiar-endereco-curvelo', label: 'Copiar Endereço Curvelo', category: 'localizacao', isWhatsapp: false },
+  { buttonId: 'unidades-atendimento-online', label: 'Atendimento Online (Unidades)', category: 'agendamento', isWhatsapp: false },
   { buttonId: 'avaliacoes-google', label: 'Avaliações 5,0 no Google e Doctoralia', category: 'prova_social', isWhatsapp: false },
   { buttonId: 'doctoralia-pontos-fortes', label: 'Ver Perfil na Doctoralia (255 Avaliações)', category: 'prova_social', isWhatsapp: false },
   { buttonId: 'ler-depoimento-doctoralia', label: 'Depoimento Doctoralia (Carrossel)', category: 'prova_social', isWhatsapp: false },

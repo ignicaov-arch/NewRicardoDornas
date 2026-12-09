@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { describe, it, expect } from 'vitest';
+import { TRACKABLE_LINK_CATALOG } from '../src/domain/painel/catalog';
 
 const ROOT = path.resolve(process.cwd());
 
@@ -63,5 +64,25 @@ describe('Contratos de LinkBio, SEO/GEO e Zero Infraestrutura', () => {
     const fnCode = fs.readFileSync(path.join(ROOT, 'functions', 'api', 'google-reviews.js'), 'utf8');
     expect(fnCode).toContain('export async function onRequestGet');
     expect(fnCode).toContain('export async function onRequestHead');
+  });
+
+  it('remove contagem (19 avaliações), inclui botão Atendimento online e pré-marca consentimento', () => {
+    const gReviews = fs.readFileSync(path.join(ROOT, 'src', 'components', 'GoogleReviews.tsx'), 'utf8');
+    const gScript = fs.readFileSync(path.join(ROOT, 'src', 'scripts', 'googleReviews.ts'), 'utf8');
+    const profile = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LinkBioProfile.tsx'), 'utf8');
+    expect(gReviews).not.toContain('BRAND.rating.count');
+    expect(gScript).not.toContain('userRatingCount} avaliações');
+    expect(profile).not.toContain('BRAND.rating.count');
+
+    const locations = fs.readFileSync(path.join(ROOT, 'src', 'components', 'LinkBioLocations.tsx'), 'utf8');
+    expect(locations).toContain('Atendimento online');
+    expect(locations).toContain('unidades-atendimento-online');
+    expect(TRACKABLE_LINK_CATALOG.some((item) => item.buttonId === 'unidades-atendimento-online')).toBe(true);
+
+    const cookieConsent = fs.readFileSync(path.join(ROOT, 'src', 'components', 'CookieConsent.tsx'), 'utf8');
+    expect(cookieConsent).toContain('id="rd-lgpd-pref" type="checkbox" defaultChecked={false}');
+    expect(cookieConsent).toContain('id="rd-lgpd-analytics" type="checkbox" defaultChecked={false}');
+    expect(cookieConsent).toContain('id="rd-lgpd-accept-all"');
+    expect(cookieConsent).toContain('Personalizar preferências');
   });
 });

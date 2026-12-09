@@ -1,4 +1,5 @@
 import { BRAND } from '../data/brand';
+import { sanitizeSafeUrl } from '../domain/links';
 
 export function LinkBioLocations() {
   const bhAddress = `${BRAND.addresses.bh.street}, Sala 504, ${BRAND.addresses.bh.neighborhood}, ${BRAND.addresses.bh.cityStateCep}`;
@@ -113,6 +114,34 @@ export function LinkBioLocations() {
             <span aria-hidden="true">Endereço Curvelo copiado</span>
           </span>
         </button>
+
+        <a
+          href={sanitizeSafeUrl(BRAND.doctoraliaBookingUrl)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rd-copy-btn rd-copy-btn--online text-current"
+          style={{ color: '#ffffff' }}
+          data-track-id="unidades-atendimento-online"
+          data-track-label="Atendimento Online (Unidades)"
+          data-track-category="agendamento"
+          aria-label="Agendar atendimento online por telemedicina"
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="23 7 16 12 23 17 23 7" vectorEffect="non-scaling-stroke" />
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <span>Atendimento online</span>
+        </a>
       </div>
     </section>
   );

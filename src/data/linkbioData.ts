@@ -82,7 +82,7 @@ export const LINKBIO_ACTIONS: LinkBioActionCard[] = [
   {
     id: 'avaliacoes-google',
     title: 'Avaliações 5,0 no Google e Doctoralia',
-    subtitle: 'Confira os 19 depoimentos no Google e 255 avaliações 5,0 na Doctoralia',
+    subtitle: 'Confira os depoimentos no Google e 255 avaliações 5,0 na Doctoralia',
     href: BRAND.googleReviewsUrl,
     icon: 'star',
     external: true

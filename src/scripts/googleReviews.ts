@@ -133,8 +133,8 @@ export async function hydrateGoogleReviews(): Promise<void> {
   if (!payload?.verified || !fiveStars.length) return;
 
   const badgeText = section.querySelector<HTMLElement>('[data-reviews-badge] span');
-  if (badgeText && payload.rating && payload.userRatingCount) {
-    badgeText.textContent = `Avaliações Google · ${Number(payload.rating).toFixed(1).replace('.', ',')} (${payload.userRatingCount} avaliações)`;
+  if (badgeText && payload.rating) {
+    badgeText.textContent = `Avaliações Google · ${Number(payload.rating).toFixed(1).replace('.', ',')}`;
   }
   const row1 = section.querySelector<HTMLElement>('[data-reviews-row="1"]');
   const renderedAuthors = Array.from(row1?.querySelectorAll<HTMLElement>('.review-card:not([data-clone="true"])') || []).map((c) => c.dataset.author || '');

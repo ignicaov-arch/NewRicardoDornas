@@ -116,7 +116,7 @@ export function GoogleReviews() {
             <span className="rd-reviews-badge" data-reviews-badge>
               <GoogleMarkSvg size={15} />
               <span>
-                Avaliações Google · {BRAND.rating.display} ({BRAND.rating.count} avaliações)
+                Avaliações Google · {BRAND.rating.display}
               </span>
             </span>
             <h2 className="rd-section-heading" id="depoimentos-titulo" style={{ marginTop: '0.55rem', marginBottom: '0.2rem' }}>
